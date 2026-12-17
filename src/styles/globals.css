@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* ==========================================
+   THEME — PEP DEPT.
+========================================== */
+
+@theme inline {
+  /* Brand Colors */
+
+  --color-primary: #dfc89d;
+  --color-primary-dark: #cfb483;
+  --color-primary-light: #efdfc2;
+
+  --color-secondary: #f2ece3;
+  --color-secondary-dark: #e8dfd1;
+  --color-secondary-light: #faf7f2;
+
+  --color-accent: #f3e8d4;
+  --color-accent-light: #fbf6ed;
+
+  /* Neutral Colors */
+
+  --color-background: #faf8f4;
+  --color-surface: #f5f1ea;
+  --color-text: #292824;
+  --color-muted: #746f66;
+  --color-silver: #b9b2a6;
+  --color-border: #eae4da;
+
+  /* Soft Tones */
+
+  --color-dark: #e6dac6;
+  --color-dark-surface: #f0e7d8;
+  --color-dark-border: #ded2be;
+
+  /* Typography */
+
+  --font-heading: var(--font-jakarta);
+  --font-sans: var(--font-figtree);
+}
+
+/* ==========================================
+   BASE STYLES
+========================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading text-text;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+
+  button,
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-primary-light);
+    color: var(--color-text);
+  }
+}
+
+/* ==========================================
+   REUSABLE COMPONENTS
+========================================== */
+
+@layer components {
+  .section-heading {
+    @apply font-heading text-text font-bold;
+
+    font-size: clamp(2rem, 4.5vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+}
+
+
+/* Global Header Offset */
+
+:root {
+  --top-bar-height: 40px;
+  --header-offset: 128px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-offset: 136px;
+  }
+}
+
+/* Global Header Motion */
+
+.site-header-wrapper {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.site-header-wrapper.header-visible {
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.site-header-wrapper.header-scrolled.header-visible {
+  transform: translate3d(0, calc(0px - var(--top-bar-height)), 0);
+}
+
+.site-header-wrapper.header-hidden {
+  transform: translate3d(0, -110%, 0);
+  pointer-events: none;
+}
+
+/* Promotional Top Bar */
+
+.site-top-bar {
+  height: var(--top-bar-height);
+  overflow: hidden;
+  transition: opacity 0.2s ease;
+}
+
+.header-at-top .site-top-bar {
+  opacity: 1;
+}
+
+.header-scrolled .site-top-bar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Keyboard Accessibility */
+
+.site-header-wrapper:has(:focus-visible) {
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+}
+
+.site-header-wrapper.header-scrolled:has(:focus-visible) {
+  transform: translate3d(0, calc(0px - var(--top-bar-height)), 0);
+}
+
+/* Floating Navigation Width */
+
+.site-header-container {
+  transition:
+    max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    backdrop-filter 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header-wrapper,
+  .site-header-container,
+  .site-top-bar {
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Promotional TopBar Marquee */
+
+.topbar-marquee {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  overflow: hidden;
+}
+
+.topbar-marquee .rfm-marquee,
+.topbar-marquee .rfm-initial-child-container,
+.topbar-marquee .rfm-child {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+}
