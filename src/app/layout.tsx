@@ -31,7 +31,7 @@ const figtree = Figtree({
    SITE CONFIG
 ========================================== */
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = "https://pep-dept.vercel.app";
 
 const siteName = "Pep Dept.";
 
