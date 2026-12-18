@@ -1,4 +1,4 @@
-# Pursuite
+# pep-dept
 
 A modern, responsive web application built with Next.js and Tailwind CSS.
 

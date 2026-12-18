@@ -1,119 +1,147 @@
+import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Terms & Conditions",
   description:
-    "Explore the terms governing research compounds, purchases, customer responsibilities, and website services at Pursuit Biolabs.",
+    "Review the Pep Dept. Terms & Conditions covering research-use requirements, customer responsibilities, product purchases, shipping, and website services.",
 };
 
 const sections = [
   {
-    title: "Overview",
+    title: "Introduction",
     paragraphs: [
-      "Welcome to Pursuit Biolabs. These Terms & Conditions outline the rules governing access to our website, purchases of research compounds, and use of our services.",
-      "By browsing our website or completing a purchase, you agree to the terms outlined below. Please review them carefully before placing an order.",
+      "Welcome to Pep Dept. These Terms & Conditions govern your access to our website, use of our services, and purchase of research peptides and laboratory compounds.",
+      "By accessing our website, creating an account, or placing an order, you acknowledge that you have read and agree to these Terms & Conditions.",
+      "Please review these terms carefully before using our website or completing a purchase.",
     ],
   },
   {
-    title: "Intended Research Use",
+    title: "Research Use Only",
     paragraphs: [
-      "All compounds supplied by Pursuit Biolabs are intended exclusively for scientific, analytical, and laboratory research applications.",
-      "Our products are not intended for human or animal consumption, clinical use, medical treatment, diagnostic procedures, or therapeutic applications.",
-      "Customers are responsible for appropriate product handling, storage, and use within qualified research environments.",
-    ],
-  },
-  {
-    title: "Eligibility & Responsibilities",
-    paragraphs: [
-      "By purchasing from Pursuit Biolabs, you confirm that you are at least 21 years of age and are acquiring products exclusively for legitimate scientific research.",
+      "All products supplied by Pep Dept. are intended exclusively for legitimate scientific, analytical, and laboratory research applications.",
+      "Our research compounds are not intended for human or animal consumption, personal use, clinical administration, medical treatment, diagnostic procedures, or therapeutic applications.",
+      "Customers are responsible for ensuring that all purchased materials are handled, stored, and used appropriately within qualified research environments.",
     ],
     items: [
-      "Provide accurate account, billing, and shipping information.",
-      "Follow established laboratory safety and handling protocols.",
-      "Comply with all applicable laws and regulations.",
-      "Refrain from personal, clinical, or unauthorized product use.",
+      "Products are designated exclusively for scientific and laboratory research.",
+      "Products are not intended for human or veterinary use.",
+      "Products are not intended to diagnose, treat, cure, or prevent any disease.",
+      "Products must be handled in accordance with appropriate laboratory safety procedures.",
     ],
   },
   {
-    title: "Product Information & Certificates",
+    title: "Eligibility & Customer Responsibilities",
     paragraphs: [
-      "Pursuit Biolabs strives to maintain accurate product descriptions, specifications, imagery, and available analytical documentation.",
-      "Certificates of Analysis and supporting laboratory reports may differ between products and batches. Customers should consult the relevant documentation before conducting research.",
-      "Information provided on our website is for research-related purposes and does not constitute medical, pharmaceutical, or therapeutic advice.",
+      "By purchasing products from Pep Dept., you confirm that you are at least 21 years of age and are acquiring research compounds exclusively for legitimate scientific research.",
+      "You are responsible for ensuring that your purchase, possession, storage, and use of research materials comply with all applicable laws and regulations.",
+      "As a customer, you agree to the following responsibilities:",
+    ],
+    items: [
+      "Provide accurate and complete account, billing, and shipping information.",
+      "Purchase research compounds exclusively for authorized scientific purposes.",
+      "Follow appropriate laboratory safety, handling, and storage protocols.",
+      "Comply with applicable local, state, and federal laws and regulations.",
+      "Refrain from personal, clinical, therapeutic, or unauthorized product use.",
     ],
   },
   {
-    title: "Order Placement & Acceptance",
+    title: "Product Information & Documentation",
     paragraphs: [
-      "All purchases are subject to product availability and acceptance by Pursuit Biolabs. An order confirmation does not guarantee final acceptance or fulfillment.",
-      "We reserve the right to decline or cancel orders involving pricing errors, suspected unauthorized activity, inventory limitations, or violations of these terms, subject to applicable law.",
+      "Pep Dept. strives to provide accurate product descriptions, specifications, imagery, and supporting analytical documentation throughout our website.",
+      "Certificates of Analysis (COAs), laboratory reports, and other supporting documentation may vary between products and individual production batches.",
+      "Customers should review the relevant product specifications and available batch-specific documentation before conducting research.",
+      "Information presented on our website is provided for research-related purposes and does not constitute medical, pharmaceutical, diagnostic, or therapeutic advice.",
+    ],
+  },
+  {
+    title: "Orders & Acceptance",
+    paragraphs: [
+      "All orders placed through Pep Dept. are subject to product availability, payment confirmation, and order acceptance.",
+      "Receiving an automated order confirmation acknowledges that your order has been received. It does not guarantee final acceptance or fulfillment.",
+      "Subject to applicable law, Pep Dept. reserves the right to decline or cancel orders in circumstances including:",
+    ],
+    items: [
+      "Product availability or inventory limitations.",
+      "Incorrect pricing or product information.",
+      "Suspected fraudulent or unauthorized transactions.",
+      "Incomplete or inaccurate customer information that prevents fulfillment.",
+      "Failure to comply with these Terms & Conditions or research-use requirements.",
     ],
   },
   {
     title: "Pricing & Payment",
     paragraphs: [
-      "Unless otherwise specified, all prices are displayed in United States Dollars (USD).",
-      "Applicable taxes, shipping fees, and discounts are presented during checkout. Customers should verify their order total before completing payment.",
-      "Pricing, promotional offers, and quantity discounts may be updated without prior notice for future purchases.",
+      "Unless otherwise specified, all product prices displayed on the Pep Dept. website are listed in United States Dollars (USD).",
+      "Applicable shipping charges, taxes, promotional discounts, and other relevant adjustments are presented during checkout.",
+      "Customers are responsible for reviewing their order details and confirming the final purchase amount before submitting payment.",
+      "Pep Dept. may update product pricing, promotional offers, and quantity discounts for future purchases without prior notice.",
     ],
   },
   {
-    title: "Shipping & Fulfillment",
+    title: "Shipping & Order Fulfillment",
     paragraphs: [
-      "Orders are prepared and dispatched in accordance with our Shipping Policy. Delivery estimates are approximate and cannot be guaranteed.",
-      "Customers are responsible for providing complete and accurate delivery information.",
-      "Shipping delays may arise from carrier operations, weather conditions, public holidays, or circumstances beyond our reasonable control.",
+      "Orders are prepared and dispatched in accordance with our published Shipping Policy. Processing and delivery estimates are approximate and may vary depending on product availability, destination, and carrier operations.",
+      "Customers are responsible for providing complete and accurate shipping information at the time of checkout.",
+      "Delivery delays may occur due to weather conditions, public holidays, carrier disruptions, transportation issues, or other circumstances beyond our reasonable control.",
+      "Please review our Shipping Policy for further information regarding processing times, delivery charges, and shipping eligibility.",
     ],
   },
   {
     title: "Refunds, Returns & Replacements",
     paragraphs: [
+      "Due to the specialized nature of research compounds and the importance of maintaining product integrity, Pep Dept. does not accept product returns, except where required by applicable law.",
       "Refunds, cancellations, and replacement requests are governed by our published Refund & Reship Policy and applicable consumer protection requirements.",
-      "Due to the specialized nature of research compounds, return restrictions may apply to preserve product integrity, storage standards, and laboratory safety.",
-      "Please contact our support team promptly if your shipment arrives damaged, incorrect, or incomplete.",
+      "Customers should contact our support team promptly if a shipment arrives damaged, incorrect, or incomplete.",
+      "Please review our Refund & Reship Policy for reporting deadlines, documentation requirements, and replacement eligibility.",
     ],
   },
   {
-    title: "Account Protection",
+    title: "Account Security",
     paragraphs: [
-      "Customers are responsible for safeguarding their login credentials and maintaining the confidentiality of their account information.",
-      "Any suspected unauthorized access or unusual account activity should be reported to our support team promptly.",
+      "Customers who create an account with Pep Dept. are responsible for maintaining the confidentiality of their login credentials and keeping their account information accurate.",
+      "We encourage customers to use strong passwords and take reasonable precautions to prevent unauthorized access to their accounts.",
+      "If you become aware of suspicious activity, unauthorized access, or a possible compromise of your account information, please notify our support team promptly.",
     ],
   },
   {
-    title: "Intellectual Property Rights",
+    title: "Intellectual Property",
     paragraphs: [
-      "The Pursuit Biolabs website, including its branding, logos, product imagery, graphics, and written content, contains materials owned by or licensed to Pursuit Biolabs and protected by applicable intellectual property laws.",
-      "Unauthorized copying, reproduction, modification, distribution, or commercial exploitation of protected materials is prohibited unless permitted by the relevant rights holder or applicable law.",
+      "The Pep Dept. website contains branding, logos, product photography, graphics, written materials, and other content owned by or licensed to Pep Dept.",
+      "These materials are protected by applicable intellectual property laws and remain the property of their respective rights holders.",
+      "Unauthorized copying, reproduction, modification, redistribution, or commercial use of protected materials is prohibited unless permission has been obtained from the relevant rights holder or such use is permitted by applicable law.",
     ],
   },
   {
     title: "Limitation of Liability",
     paragraphs: [
-      "To the extent permitted by applicable law, Pursuit Biolabs is not liable for losses arising from improper handling, incorrect storage, unauthorized applications, or misuse of research compounds.",
-      "Experimental outcomes depend on research methodology, laboratory conditions, and individual procedures. We do not guarantee specific scientific or experimental results.",
-      "Nothing in these terms restricts or excludes liability where such restrictions or exclusions are prohibited by law.",
+      "To the extent permitted by applicable law, Pep Dept. is not responsible for losses, damages, or consequences resulting from improper handling, incorrect storage, unauthorized applications, or misuse of research compounds.",
+      "Scientific and experimental outcomes depend on a range of factors, including research methodology, laboratory conditions, equipment, handling procedures, and individual experimental parameters.",
+      "Pep Dept. does not guarantee specific scientific findings, experimental outcomes, or research results.",
+      "Nothing in these Terms & Conditions limits or excludes any liability that cannot lawfully be limited or excluded.",
     ],
   },
   {
     title: "Privacy & Data Protection",
     paragraphs: [
-      "Personal information submitted through our website is handled in accordance with our Privacy Policy.",
-      "Please refer to our Privacy Policy for details regarding information collection, processing, retention, and available privacy choices.",
+      "Pep Dept. respects the privacy of its customers and handles personal information in accordance with our published Privacy Policy.",
+      "Information provided when creating an account, placing an order, or communicating with our support team may be used to operate our services and fulfill customer requests.",
+      "Please review our Privacy Policy for further details regarding information collection, processing, storage, disclosure, and available privacy choices.",
     ],
   },
   {
-    title: "Updates to These Terms",
+    title: "Changes to These Terms",
     paragraphs: [
-      "Pursuit Biolabs reserves the right to revise these Terms & Conditions to reflect changes in business practices, website functionality, or applicable legal requirements.",
+      "Pep Dept. reserves the right to revise these Terms & Conditions periodically to reflect changes in our business practices, website functionality, services, or applicable legal requirements.",
       "Revised terms will be published on this page with an updated effective date and will apply in accordance with applicable law.",
+      "We encourage customers to review these Terms & Conditions periodically to remain informed about the policies governing their use of our website and services.",
     ],
   },
   {
     title: "Contact & Assistance",
     paragraphs: [
-      "For questions regarding these Terms & Conditions, please reach out to the Pursuit Biolabs support team through our Contact page.",
-      "Our team can assist with product inquiries, order-related concerns, and requests for clarification regarding our policies.",
+      "If you have questions regarding these Terms & Conditions, product information, research-use requirements, or any of our published policies, please contact the Pep Dept. support team through our Contact page.",
+      "Our team is available to assist with order-related inquiries, product documentation requests, and clarification regarding our website and services.",
     ],
   },
 ];
@@ -123,7 +151,7 @@ export default function TermsPage() {
     <LegalPage
       title="Terms & Conditions"
       sections={sections}
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 18, 2026"
     />
   );
 }

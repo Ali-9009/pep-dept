@@ -6,9 +6,6 @@ import { Mail, X, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-const GATE_KEY = "pursuit-researcher-verified-v1";
-const POPUP_KEY = "pep-dept-newsletter-dismissed";
-
 export default function NewsletterPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -20,60 +17,36 @@ export default function NewsletterPopup() {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   /* ==========================================
-     AUTOMATIC POPUP
-  ========================================== */
+   AUTOMATIC POPUP
+========================================== */
 
   useEffect(() => {
-    const schedulePopup = () => {
-      if (timerRef.current !== null) return;
-
-      try {
-        if (sessionStorage.getItem(POPUP_KEY) === "true") return;
-      } catch {}
-
-      timerRef.current = window.setTimeout(() => {
-        timerRef.current = null;
-        setIsOpen(true);
-      }, 3000);
-    };
-
-    try {
-      if (localStorage.getItem(GATE_KEY) === "accepted") {
-        schedulePopup();
-      }
-    } catch {}
-
-    window.addEventListener("researcher-gate:accepted", schedulePopup);
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setIsOpen(true);
+    }, 5000);
 
     return () => {
-      window.removeEventListener("researcher-gate:accepted", schedulePopup);
-
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
+        timerRef.current = null;
       }
-
-      timerRef.current = null;
     };
   }, []);
 
   /* ==========================================
-     OPEN & CLOSE
-  ========================================== */
+   OPEN & CLOSE
+========================================== */
 
   const closePopup = () => {
     setIsOpen(false);
-
-    try {
-      sessionStorage.setItem(POPUP_KEY, "true");
-    } catch {}
   };
 
   const openPopup = () => {
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
-
-    timerRef.current = null;
 
     setNotice("");
     setIsOpen(true);
@@ -134,29 +107,6 @@ export default function NewsletterPopup() {
 
   return (
     <>
-      {/* Floating Newsletter Button */}
-
-      <button
-        type="button"
-        onClick={openPopup}
-        aria-label="Open newsletter"
-        aria-haspopup="dialog"
-        className="group fixed bottom-5 left-5 z-50 flex size-13 items-center justify-center overflow-hidden rounded-full border border-[#d4b480] bg-linear-to-br from-[#efdbb8] via-[#e4c38e] to-[#cea568] text-[#392911] shadow-[0_6px_20px_rgba(141,99,38,0.2)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(141,99,38,0.28)] active:scale-95 motion-reduce:transform-none sm:bottom-7 sm:left-7 sm:size-14 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
-      >
-        <Mail
-          size={24}
-          strokeWidth={1.8}
-          className="absolute transition-transform duration-500 group-hover:-translate-y-14 motion-reduce:transform-none"
-        />
-
-        <Mail
-          size={24}
-          strokeWidth={1.8}
-          aria-hidden="true"
-          className="absolute translate-y-14 transition-transform duration-500 group-hover:translate-y-0 motion-reduce:hidden"
-        />
-      </button>
-
       {/* Newsletter Dialog */}
 
       <dialog
@@ -205,7 +155,7 @@ export default function NewsletterPopup() {
 
             <div className="relative h-full w-full select-none md:absolute md:inset-0">
               <Image
-                src="/assets-d/hero.png"
+                src="/assets-d/single-vial.png"
                 alt="Pep Dept. research peptide collection"
                 fill
                 sizes="(max-width: 767px) 100vw, 360px"

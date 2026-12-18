@@ -240,9 +240,12 @@ export default function BestSeller({
         <h2
           id="bestsellers-title"
           data-aos="fade-up"
-          className="section-heading text-[#211D18]"
+          className="section-heading text-[#211D18]!"
         >
-          {title} <span className="text-primary">{highlight}</span>
+          {title}{" "}
+          <span className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent!">
+            {highlight}
+          </span>
         </h2>
       </header>
 

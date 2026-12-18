@@ -38,7 +38,7 @@ function PaymentMethods() {
   return (
     <ul
       aria-label="Accepted payment methods"
-      className="flex flex-wrap items-center gap-2 sm:gap-3"
+      className="grid w-full grid-cols-5 items-center gap-1.5 max-sm:[&>li]:w-full! max-sm:[&>li]:min-w-0! max-sm:[&>li]:px-0! max-sm:[&>li>span]:shrink-0 max-sm:[&>li>span]:scale-85 sm:flex sm:w-auto sm:flex-wrap sm:gap-3"
     >
       {/* American Express */}
       <li className={paymentClass} aria-label="American Express">

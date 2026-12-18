@@ -10,7 +10,11 @@ export function generateStaticParams() {
     }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
 
   const product = products.find(
@@ -19,15 +23,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!product) {
     return {
-      title: "Product Not Found | Ascend Biologic",
+      title: "Product Not Found",
     };
   }
 
   return {
-    title: `${product.name} | Ascend Biologic`,
+    title: product.name,
     description:
       product.description ||
-      `${product.name} — For laboratory research use only.`,
+      `Explore ${product.name} at Pep Dept. Intended exclusively for scientific and laboratory research.`,
   };
 }
 

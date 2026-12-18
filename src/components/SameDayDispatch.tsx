@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import gsap from "gsap";
+import { ArrowUpRight, Check } from "lucide-react";
 import { CART_SETTINGS, formatCartMoney } from "@/context/CartContext";
 
 const assets = {
   back: "/assets-d/packet.png",
-  left: "/prod-pngs/bpc.png",
+  left: "/prod-pngs/epita.png",
   right: "/prod-pngs/bpc.png",
   front: "/assets-d/packet.png",
 };
@@ -132,88 +131,149 @@ function DispatchClock() {
 
 function Pouch({ images }: { images: typeof assets }) {
   const root = useRef<HTMLDivElement>(null);
+  const leftVial = useRef<HTMLImageElement>(null);
+  const rightVial = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const media = gsap.matchMedia();
-    media.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        const q = gsap.utils.selector(el);
-        const timeline = gsap
-          .timeline({ paused: true })
-          .from(q("[data-pouch]"), {
-            yPercent: 22,
-            opacity: 0,
-            duration: 0.7,
-            ease: "power3.out",
-          })
-          .from(
-            q("[data-vial]"),
-            {
-              yPercent: -135,
-              opacity: 0,
-              stagger: 0.16,
-              duration: 1.15,
-              ease: "power3.inOut",
-            },
-            0.32
-          );
-        const observer = new IntersectionObserver(
-          ([entry]) => {
-            if (!entry.isIntersecting) return;
-            timeline.play();
-            observer.disconnect();
-          },
-          { threshold: 0.25 }
-        );
-        observer.observe(el);
-        return () => observer.disconnect();
-      },
-      el
-    );
-    return () => media.revert();
+    const container = root.current;
+    const left = leftVial.current;
+    const right = rightVial.current;
+
+    if (!container || !left || !right) return;
+
+    let frameId = 0;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const updateAnimation = () => {
+      frameId = 0;
+
+      const rect = container.getBoundingClientRect();
+      const viewportHeight = window.innerHeight;
+
+      /* Scroll Start & End */
+
+      const start = viewportHeight * 0.85;
+      const end = viewportHeight * 0.25;
+
+      /* Scroll Progress — 0 to 1 */
+
+      const progress = reducedMotion.matches
+        ? 1
+        : Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+
+      /* Individual Vial Progress */
+
+      const leftProgress = Math.min(1, progress / 0.9);
+
+      const rightProgress = Math.min(1, Math.max(0, (progress - 0.1) / 0.9));
+
+      /* Responsive Travel Distance */
+
+      const distance = container.offsetWidth * 0.82;
+
+      /* Left Vial */
+
+      const leftY = -(1 - leftProgress) * distance;
+      const leftRotation = -(1 - leftProgress) * 7;
+
+      left.style.transform = `translate3d(0, ${leftY}px, 0) rotate(${leftRotation}deg)`;
+
+      /* Right Vial */
+
+      const rightY = -(1 - rightProgress) * distance;
+      const rightRotation = (1 - rightProgress) * 7;
+
+      right.style.transform = `translate3d(0, ${rightY}px, 0) rotate(${rightRotation}deg)`;
+    };
+
+    const handleScroll = () => {
+      if (frameId) return;
+
+      frameId = window.requestAnimationFrame(updateAnimation);
+    };
+
+    updateAnimation();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+      capture: true,
+    });
+
+    window.addEventListener("resize", handleScroll);
+
+    reducedMotion.addEventListener("change", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll, true);
+      window.removeEventListener("resize", handleScroll);
+
+      reducedMotion.removeEventListener("change", handleScroll);
+
+      if (frameId) {
+        window.cancelAnimationFrame(frameId);
+      }
+    };
   }, []);
 
   return (
     <div
       ref={root}
       aria-hidden="true"
-      className="relative mx-auto w-full max-w-[210px] self-center [container-type:inline-size] sm:max-w-[200px] lg:max-w-[220px]"
+      className="pointer-events-none relative mx-auto w-full max-w-[210px] self-center select-none [container-type:inline-size] sm:max-w-[200px] lg:max-w-[220px]"
     >
-      {/* Native image proportions keep the four transparent layers registered. */}
       {/* eslint-disable @next/next/no-img-element */}
-      <div className="relative h-[177.84615384615387cqw] select-none overflow-hidden">
+
+      <div className="relative isolate h-[177.84615384615387cqw] overflow-visible">
+        {/* Back Pouch */}
+
         <img
-          data-pouch
           src={images.back}
           alt=""
+          draggable={false}
           decoding="async"
-          className="absolute top-[25cqw] left-0 h-auto w-full"
+          className="absolute top-[25cqw] left-0 z-0 h-auto w-full"
         />
+
+        {/* Left Vial */}
+
         <img
-          data-vial
+          ref={leftVial}
           src={images.left}
           alt=""
+          draggable={false}
           decoding="async"
-          className="absolute top-[82.9027cqw] left-[16.5cqw] h-auto w-[32cqw]"
+          className="absolute top-[82.9027cqw] left-[16.5cqw] z-10 h-auto w-[32cqw] origin-bottom will-change-transform"
+          style={{
+            transform: "translate3d(0, -82cqw, 0) rotate(-7deg)",
+          }}
         />
+
+        {/* Right Vial */}
+
         <img
-          data-vial
+          ref={rightVial}
           src={images.right}
           alt=""
+          draggable={false}
           decoding="async"
-          className="absolute top-[82.9027cqw] left-[51.5cqw] h-auto w-[32cqw]"
+          className="absolute top-[82.9027cqw] left-[51.5cqw] z-10 h-auto w-[32cqw] origin-bottom will-change-transform"
+          style={{
+            transform: "translate3d(0, -82cqw, 0) rotate(7deg)",
+          }}
         />
+
+        {/* Front Pouch */}
+
         <img
-          data-pouch
           src={images.front}
           alt=""
+          draggable={false}
           decoding="async"
-          className="absolute top-[25cqw] left-0 h-auto w-full drop-shadow-[0_18px_30px_rgba(89,60,24,0.16)]"
+          className="absolute top-[25cqw] left-0 z-20 h-auto w-full drop-shadow-[0_18px_30px_rgba(89,60,24,0.16)]"
         />
       </div>
+
       {/* eslint-enable @next/next/no-img-element */}
     </div>
   );

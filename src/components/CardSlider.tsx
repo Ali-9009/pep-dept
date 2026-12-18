@@ -245,7 +245,11 @@ export default function CardSlider({
 
       {/* Continuous Product Marquee */}
 
-      <div data-aos="fade-up" data-aos-delay="150" className="relative w-full">
+      <div
+        data-aos="fade-up"
+        data-aos-delay="150"
+        className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8"
+      >
         <div
           onFocusCapture={() => setIsFocused(true)}
           onBlurCapture={(event) => {
@@ -253,8 +257,10 @@ export default function CardSlider({
               setIsFocused(false);
             }
           }}
-          className="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] motion-reduce:hidden lg:[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+          className="flex w-full flex-col gap-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] motion-reduce:hidden lg:[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
         >
+          {/* First Row — Left */}
+
           <Marquee
             speed={38}
             direction="left"
@@ -264,15 +270,42 @@ export default function CardSlider({
             gradient={false}
             autoFill
           >
-            {sortedProducts.map((product) => (
-              <div
-                key={product.id ?? product.slug}
-                className="mx-2 py-4 sm:mx-2.5 sm:py-5 lg:mx-3"
-              >
-                <ShowcaseCard product={product} />
-              </div>
-            ))}
+            {sortedProducts
+              .filter((_, index) => index % 2 === 0)
+              .map((product) => (
+                <div
+                  key={product.id ?? product.slug}
+                  className="mx-2 py-2 sm:mx-2.5 sm:py-2.5 lg:mx-3"
+                >
+                  <ShowcaseCard product={product} />
+                </div>
+              ))}
           </Marquee>
+
+          {/* Second Row — Right */}
+
+          {sortedProducts.length > 1 && (
+            <Marquee
+              speed={38}
+              direction="right"
+              pauseOnHover
+              pauseOnClick
+              play={!isFocused}
+              gradient={false}
+              autoFill
+            >
+              {sortedProducts
+                .filter((_, index) => index % 2 !== 0)
+                .map((product) => (
+                  <div
+                    key={product.id ?? product.slug}
+                    className="mx-2 py-2 sm:mx-2.5 sm:py-2.5 lg:mx-3"
+                  >
+                    <ShowcaseCard product={product} />
+                  </div>
+                ))}
+            </Marquee>
+          )}
         </div>
 
         {/* Reduced Motion — Manual Scrolling */}

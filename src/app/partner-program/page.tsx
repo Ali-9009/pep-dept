@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+
 import {
   ArrowUpRight,
   BarChart3,
@@ -12,7 +13,6 @@ import {
   Link2,
   ShieldCheck,
   TrendingUp,
-  Wallet,
 } from "lucide-react";
 
 const tiers = [
@@ -108,12 +108,270 @@ const formatCurrency = (value: number) =>
     maximumFractionDigits: 2,
   }).format(value);
 
-function EarningsCalculator() {
-  const [referralSales, setReferralSales] = useState(5000);
-  const activeTier =
-    [...tiers].reverse().find((tier) => referralSales >= tier.minimum) ||
-    tiers[0];
+/* ==========================================
+   INTERACTIVE EARNINGS METER
+========================================== */
+
+function EarningsMeter({
+  percentage,
+  commission,
+}: {
+  percentage: number;
+  commission: number;
+}) {
+  const totalSegments = 65;
+
+  const centerX = 200;
+  const centerY = 190;
+
+  const radius = 162;
+
+  const normalized = Math.min(100, Math.max(0, percentage));
+
+  const angle = 180 + (normalized / 100) * 180;
+
+  const radians = (angle * Math.PI) / 180;
+
+  const indicatorX = centerX + radius * Math.cos(radians);
+  const indicatorY = centerY + radius * Math.sin(radians);
+
+  return (
+    <div className="relative mx-auto w-full max-w-[440px]">
+      {/* Ambient Light */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-[15%] bottom-0 h-[85%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(234,209,167,0.32)_0%,transparent_72%)]"
+      />
+
+      <svg
+        viewBox="0 0 400 220"
+        aria-hidden="true"
+        className="relative block h-auto w-full overflow-visible"
+      >
+        <defs>
+          {/* Gold Progress Gradient */}
+
+          <linearGradient
+            id="earnings-progress"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#E5C896" />
+            <stop offset="45%" stopColor="#CBA56A" />
+            <stop offset="100%" stopColor="#896531" />
+          </linearGradient>
+
+          {/* Marker Gradient */}
+
+          <linearGradient
+            id="earnings-marker"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor="#D9B77F" />
+            <stop offset="100%" stopColor="#896531" />
+          </linearGradient>
+
+          {/* Marker Shadow */}
+
+          <filter
+            id="earnings-shadow"
+            x="-100%"
+            y="-100%"
+            width="300%"
+            height="300%"
+          >
+            <feDropShadow
+              dx="0"
+              dy="3"
+              stdDeviation="4"
+              floodColor="#896531"
+              floodOpacity="0.25"
+            />
+          </filter>
+        </defs>
+
+        {/* Outer Decorative Arc */}
+
+        <path
+          d="M 14 190 A 186 186 0 0 1 386 190"
+          fill="none"
+          stroke="#E9DFCE"
+          strokeWidth="1"
+        />
+
+        {/* Background Arc */}
+
+        <path
+          d="M 38 190 A 162 162 0 0 1 362 190"
+          fill="none"
+          stroke="#F0E9DC"
+          strokeWidth="24"
+          strokeLinecap="round"
+        />
+
+        {/* Animated Gold Arc */}
+
+        <path
+          d="M 38 190 A 162 162 0 0 1 362 190"
+          fill="none"
+          stroke="url(#earnings-progress)"
+          strokeWidth="24"
+          strokeLinecap="round"
+          pathLength="100"
+          strokeDasharray="100"
+          strokeDashoffset={100 - normalized}
+          opacity={normalized === 0 ? 0 : 1}
+          className="transition-[stroke-dashoffset] duration-300 ease-out motion-reduce:transition-none"
+        />
+
+        {/* Precision Meter Segments */}
+
+        {Array.from({ length: totalSegments }).map((_, index) => {
+          const segmentProgress = index / (totalSegments - 1);
+
+          const segmentAngle = Math.PI + segmentProgress * Math.PI;
+
+          const isMajor = index % 8 === 0;
+
+          const innerRadius = 149;
+          const outerRadius = 175;
+
+          const x1 = centerX + innerRadius * Math.cos(segmentAngle);
+          const y1 = centerY + innerRadius * Math.sin(segmentAngle);
+
+          const x2 = centerX + outerRadius * Math.cos(segmentAngle);
+          const y2 = centerY + outerRadius * Math.sin(segmentAngle);
+
+          return (
+            <line
+              key={index}
+              x1={x1}
+              y1={y1}
+              x2={x2}
+              y2={y2}
+              stroke="#FFFDF9"
+              strokeWidth={isMajor ? 3.5 : 2}
+            />
+          );
+        })}
+
+        {/* Inner Measurement Ticks */}
+
+        {Array.from({ length: 33 }).map((_, index) => {
+          const tickAngle = Math.PI + (index / 32) * Math.PI;
+
+          const isMajor = index % 4 === 0;
+
+          const innerRadius = isMajor ? 132 : 136;
+          const outerRadius = 141;
+
+          return (
+            <line
+              key={index}
+              x1={centerX + innerRadius * Math.cos(tickAngle)}
+              y1={centerY + innerRadius * Math.sin(tickAngle)}
+              x2={centerX + outerRadius * Math.cos(tickAngle)}
+              y2={centerY + outerRadius * Math.sin(tickAngle)}
+              stroke={isMajor ? "#B99A68" : "#DBCFBA"}
+              strokeWidth={isMajor ? 1.6 : 1}
+              strokeLinecap="round"
+            />
+          );
+        })}
+
+        {/* Moving Indicator */}
+
+        <g
+          style={{
+            transform: `translate(${indicatorX}px, ${indicatorY}px)`,
+          }}
+          className="transition-transform duration-300 ease-out motion-reduce:transition-none"
+        >
+          <circle r="15" fill="#C6A36A" opacity="0.16" />
+
+          <circle
+            r="10"
+            fill="#FFFFFF"
+            stroke="#D9B77F"
+            strokeWidth="1.5"
+            filter="url(#earnings-shadow)"
+          />
+
+          <circle r="5.5" fill="url(#earnings-marker)" />
+        </g>
+
+        {/* Meter Limits */}
+
+        <text
+          x="38"
+          y="218"
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="600"
+          fill="#81735E"
+          className="font-sans"
+        >
+          $0
+        </text>
+
+        <text
+          x="362"
+          y="218"
+          textAnchor="middle"
+          fontSize="11"
+          fontWeight="600"
+          fill="#81735E"
+          className="font-sans"
+        >
+          $50K
+        </text>
+      </svg>
+
+      {/* Center Earnings Content */}
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-[12%] flex flex-col items-center justify-center text-center">
+        <span className="font-sans text-[10px] font-semibold tracking-[0.09em] text-[#81735E] uppercase sm:text-[12px]">
+          Est. Monthly Earnings
+        </span>
+
+        <p
+          aria-live="polite"
+          className="mt-2 font-heading text-[clamp(1.75rem,7vw,3.2rem)] leading-none font-extrabold tracking-[-0.065em] text-[#211D18] tabular-nums"
+        >
+          {formatCurrency(commission)}
+        </p>
+
+        <span className="mt-2 font-sans text-[11px] font-medium text-[#896531] sm:text-[13px]">
+          Per month
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/* ==========================================
+   EARNINGS CALCULATOR
+========================================== */
+
+interface EarningsCalculatorProps {
+  referralSales: number;
+  setReferralSales: (value: number) => void;
+  activeTier: (typeof tiers)[number];
+}
+
+function EarningsCalculator({
+  referralSales,
+  setReferralSales,
+  activeTier,
+}: EarningsCalculatorProps) {
   const commission = (referralSales * activeTier.rate) / 100;
+
   const percentage = (referralSales / 50000) * 100;
 
   return (
@@ -121,64 +379,73 @@ function EarningsCalculator() {
       id="earnings"
       aria-labelledby="earnings-heading"
       data-aos="fade-up"
-      className="relative mx-auto w-full max-w-[540px] scroll-mt-32"
+      data-aos-delay="150"
+      className="relative mx-auto w-full max-w-[550px] scroll-mt-32"
     >
+      {/* Background Lighting */}
+
       <div
         aria-hidden="true"
-        className="absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-3xl bg-linear-to-br from-accent via-primary/20 to-primary/40"
+        className="pointer-events-none absolute -inset-5 -z-10 rounded-[45px] bg-[#EAD1A7]/30 blur-3xl"
       />
-      <div className="relative rounded-3xl border border-primary/15 bg-white p-5 sm:p-7">
+
+      {/* Main Calculator */}
+
+      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#E7DCC8] bg-[#FFFDF9]/95 p-5 shadow-[0_20px_60px_rgba(112,80,30,0.10),0_4px_12px_rgba(112,80,30,0.04),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:rounded-[34px] sm:p-7">
+        {/* Soft Ambient Highlight */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-32 -right-32 -z-10 size-[350px] rounded-full bg-[radial-gradient(circle,rgba(234,209,167,0.32)_0%,transparent_70%)]"
+        />
+
+        {/* Calculator Header */}
+
         <header className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-              <Wallet size={23} strokeWidth={1.7} />
-            </span>
-            <div>
-              <h2
-                id="earnings-heading"
-                className="font-heading text-lg font-bold text-secondary"
-              >
-                Earnings Calculator
-              </h2>
-              <p className="mt-0.5 text-xs text-muted">
-                Explore your referral potential.
-              </p>
-            </div>
+          <div>
+            <h2
+              id="earnings-heading"
+              className="font-heading text-[20px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[24px]"
+            >
+              Earnings Calculator
+            </h2>
+
+            <p className="mt-1 font-sans text-[13px] font-medium text-[#746B5E]">
+              Explore your referral potential.
+            </p>
           </div>
-          <span className="rounded-full bg-accent-light px-2.5 py-1 text-[10px] font-semibold text-primary">
-            Estimate
+
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[15px] border border-[#E5D1AC] bg-linear-to-br from-[#FFFDF9] to-[#EAD1A7] text-[#896531]">
+            <TrendingUp size={23} strokeWidth={1.7} />
           </span>
         </header>
-        <div className="relative isolate mt-6 overflow-hidden rounded-2xl bg-linear-to-br from-accent-light via-accent to-primary/20 p-5 sm:p-6">
-          <div
-            aria-hidden="true"
-            className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-          />
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs font-medium text-secondary">
-              Estimated Monthly Earnings
-            </p>
-            <TrendingUp size={23} strokeWidth={1.6} className="text-primary" />
-          </div>
-          <p
-            aria-live="polite"
-            className="mt-3 font-heading text-[clamp(2.5rem,5vw,3.5rem)] font-bold leading-none tracking-tight text-primary-dark"
-          >
-            {formatCurrency(commission)}
-          </p>
+
+        {/* Interactive Meter */}
+
+        <div className="mt-6">
+          <EarningsMeter percentage={percentage} commission={commission} />
         </div>
-        <div className="mt-7">
+
+        {/* ==========================================
+            SALES SLIDER
+        ========================================== */}
+
+        <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="referral-sales"
-              className="text-sm font-semibold text-secondary"
+              className="font-sans text-[13px] font-semibold text-[#514638] sm:text-[15px]"
             >
               Monthly Referral Sales
             </label>
-            <span className="font-heading font-bold text-primary">
+
+            <span className="font-heading text-[20px] font-bold tracking-[-0.04em] text-[#896531] tabular-nums sm:text-[24px]">
               {formatCurrency(referralSales)}
             </span>
           </div>
+
+          {/* Range Input */}
+
           <input
             id="referral-sales"
             type="range"
@@ -188,32 +455,54 @@ function EarningsCalculator() {
             value={referralSales}
             onChange={(event) => setReferralSales(Number(event.target.value))}
             aria-valuetext={formatCurrency(referralSales)}
-            className="mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full accent-primary [&::-webkit-slider-thumb]:size-5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-primary [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-white [&::-moz-range-thumb]:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="pep-earnings-slider mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#A48250]"
             style={{
-              background: `linear-gradient(to right, var(--color-primary) ${percentage}%, var(--color-accent) ${percentage}%)`,
+              background: `linear-gradient(to right, #B68A49 0%, #D9B77F ${percentage}%, #EEE6D8 ${percentage}%, #EEE6D8 100%)`,
             }}
           />
-          <div className="mt-3 flex justify-between text-[11px] text-muted">
+
+          {/* Slider Labels */}
+
+          <div className="mt-3 flex justify-between font-sans text-[11px] font-medium text-[#81735E]">
             <span>$0</span>
             <span>$25,000</span>
             <span>$50,000</span>
           </div>
         </div>
-        <dl className="mt-6 grid grid-cols-2 divide-x divide-border border-t border-border pt-5">
-          <div>
-            <dt className="text-xs text-muted">Commission Rate</dt>
-            <dd className="mt-1 font-heading text-2xl font-bold text-secondary">
+
+        {/* ==========================================
+            COMMISSION DETAILS
+        ========================================== */}
+
+        <dl className="mt-6 grid grid-cols-2 divide-x divide-[#E5D5B9] rounded-[20px] border border-[#E9DFCE] bg-linear-to-br from-[#FCF9F3] to-[#F5E9D5] py-4 sm:py-5">
+          {/* Commission Rate */}
+
+          <div className="px-3 text-center sm:px-5">
+            <dt className="font-sans text-[11px] font-medium text-[#746B5E] sm:text-[13px]">
+              Commission Rate
+            </dt>
+
+            <dd className="mt-1.5 font-heading text-[25px] leading-tight font-extrabold tracking-[-0.045em] text-[#896531] sm:text-[30px]">
               {activeTier.rate}%
             </dd>
           </div>
-          <div className="pl-5">
-            <dt className="text-xs text-muted">Partner Level</dt>
-            <dd className="mt-1 font-heading text-xl font-bold text-secondary">
+
+          {/* Partner Level */}
+
+          <div className="flex flex-col justify-center px-3 text-center sm:px-5">
+            <dt className="font-sans text-[11px] font-medium text-[#746B5E] sm:text-[13px]">
+              Partner Level
+            </dt>
+
+            <dd className="mt-1.5 font-heading text-[19px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[24px]">
               {activeTier.name}
             </dd>
           </div>
         </dl>
-        <p className="mt-5 text-[11px] leading-relaxed text-muted">
+
+        {/* Disclaimer */}
+
+        <p className="mt-4 text-center font-sans text-[11px] leading-[1.7] font-medium text-[#81735E] sm:text-xs">
           Illustrative estimates on qualifying sales, subject to program
           approval and terms.
         </p>
@@ -222,41 +511,86 @@ function EarningsCalculator() {
   );
 }
 
-function PartnerHero() {
+/* ==========================================
+   PARTNER HERO
+========================================== */
+
+function PartnerHero({
+  referralSales,
+  setReferralSales,
+  activeTier,
+}: EarningsCalculatorProps) {
   return (
-    <header className="relative isolate overflow-hidden bg-white px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-14 sm:px-6 lg:px-8 lg:pb-20">
+    <header className="relative isolate overflow-hidden border-b border-[#E9DFCE] bg-[#FCF9F3] px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 sm:px-6 lg:px-8 lg:pb-16">
+      {/* Background Gradient */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_85%_45%,var(--color-primary)_0%,transparent_70%)] opacity-10"
+        className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(115deg,#FFFDF9_0%,#FCF9F3_38%,#F8F1E5_72%,#F3E7D2_100%)]"
       />
+
+      {/* Champagne Lighting */}
+
       <div
         aria-hidden="true"
-        className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute -top-[35%] -right-[15%] -z-20 h-[170%] w-[80%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(217,183,127,0.32)_0%,transparent_70%)]"
       />
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div data-aos="fade-up" className="text-center lg:text-left">
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-accent-light px-3 py-1.5 text-xs font-semibold text-primary">
-            <Handshake size={15} strokeWidth={1.7} /> Pursuit Partner Program
-          </p>
-          <h1 className="font-heading text-[clamp(2.5rem,5vw,4rem)] font-bold leading-[1.08] tracking-[-0.04em] text-secondary">
-            Shared Vision. <span className="text-primary">Greater Reach.</span>
+
+      {/* Scientific Texture */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(153,115,58,0.20)_0.8px,transparent_0.8px)] [background-size:17px_17px] [mask-image:linear-gradient(to_right,transparent_15%,black_90%)]"
+      />
+
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
+        {/* Left Content */}
+
+        <div data-aos="fade-up" className="min-w-0 text-center lg:text-left">
+          {/* Heading */}
+
+          <h1 className="font-heading text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.06em] text-[#211D18]">
+            Shared Vision.
+            <span className="mt-1 block bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text pb-2 text-transparent">
+              Greater Reach.
+            </span>
           </h1>
-          <p className="mx-auto mt-5 max-w-lg text-sm leading-[1.8] text-muted sm:text-base lg:mx-0">
-            Connect your research community with Pursuit Biolabs and explore
+
+          {/* Description */}
+
+          <p className="mx-auto mt-4 max-w-lg font-sans text-[15px] leading-[1.8] font-medium tracking-[-0.015em] text-[#746B5E] sm:text-[17px] lg:mx-0">
+            Connect your research community with Pep Dept. and explore
             commission opportunities through qualifying referrals.
           </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <Link href="/contact" className="btn-primary">
-              Become a Partner <ArrowUpRight size={17} />
+
+          {/* Action Buttons */}
+
+          <div className="mt-7 flex flex-nowrap items-center justify-center gap-2 sm:gap-3 lg:justify-start">
+            <Link
+              href="/contact"
+              className="btn-primary h-11! min-w-0! flex-1 px-2! text-[13px]! whitespace-nowrap sm:h-[52px]! sm:flex-none sm:px-7! sm:text-[15px]!"
+            >
+              Become a Partner
             </Link>
+
             <a
               href="#commission-tiers"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-primary/20 bg-white px-5 text-sm font-semibold text-primary transition-colors hover:bg-accent sm:h-13 sm:px-7"
+              className="group inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-[#DCC9A8] bg-white/70 px-2 font-sans text-[13px] font-semibold whitespace-nowrap text-[#49371F] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F5E9D5] sm:h-[52px] sm:flex-none sm:px-6 sm:text-[14px]"
             >
-              View Commission Tiers
+              <span className="sm:hidden">Commission Tiers</span>
+              <span className="hidden sm:inline">View Commission Tiers</span>
+
+              <ArrowUpRight
+                size={17}
+                strokeWidth={1.8}
+                className="hidden shrink-0 transition-transform duration-300 group-hover:rotate-45 sm:block"
+              />
             </a>
           </div>
-          <dl className="mx-auto mt-8 grid max-w-lg grid-cols-3 divide-x divide-primary/15 rounded-2xl border border-primary/15 bg-linear-to-br from-accent-light via-white to-accent px-3 py-5 sm:px-5 sm:py-6 lg:mx-0">
+
+          {/* Program Statistics */}
+
+          <dl className="mx-auto mt-9 grid max-w-[500px] grid-cols-3 divide-x divide-[#DFCEB0] border-t border-[#E5D8C1] pt-7 lg:mx-0">
             {[
               ["18%", "Top example rate"],
               ["04", "Partner levels"],
@@ -264,122 +598,215 @@ function PartnerHero() {
             ].map(([value, label]) => (
               <div
                 key={label}
-                className="group flex flex-col items-center px-2 text-center"
+                className="flex min-w-0 flex-col-reverse items-center px-2 text-center"
               >
-                <dd className="bg-linear-to-br from-primary-light to-primary-dark bg-clip-text font-heading text-3xl font-extrabold leading-none tracking-tight text-transparent sm:text-4xl">
-                  {value}
-                </dd>
-
-                <dt className="mt-2 font-sans text-[11px] font-medium leading-tight text-muted sm:text-sm">
+                <dt className="mt-2 font-sans text-[11px] leading-snug font-medium text-[#746B5E] sm:text-[13px]">
                   {label}
                 </dt>
+
+                <dd className="font-heading text-[30px] leading-none font-bold tracking-[-0.055em] text-[#29251F] sm:text-[38px]">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
-        <EarningsCalculator />
+
+        {/* Right Earnings Meter */}
+
+        <EarningsCalculator
+          referralSales={referralSales}
+          setReferralSales={setReferralSales}
+          activeTier={activeTier}
+        />
       </div>
     </header>
   );
 }
 
+/* ==========================================
+   COMMISSION CARD
+========================================== */
+
 function CommissionCard({
   tier,
   index,
+  active,
 }: {
   tier: (typeof tiers)[number];
   index: number;
+  active: boolean;
 }) {
-  const featured = index === tiers.length - 1;
   return (
-    <div
+    <article
       data-aos="fade-up"
-      data-aos-delay={index * 100}
-      className="group relative isolate flex h-full min-w-0 pb-2 pr-2"
+      data-aos-delay={index * 80}
+      className={`group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[26px] border p-5 transition-all duration-500 sm:p-6 ${
+        active
+          ? "border-[#C6A36A] bg-linear-to-br from-[#FFFDF9] via-[#FBF3E5] to-[#F1DFC0] shadow-[0_12px_35px_rgba(137,101,49,0.12)]"
+          : "border-[#E9DFCE] bg-white shadow-[0_4px_15px_rgba(112,80,30,0.035)] hover:border-[#D6BE94] hover:shadow-[0_10px_25px_rgba(112,80,30,0.08)]"
+      }`}
     >
+      {/* Active Highlight */}
+
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-3 right-0 bottom-0 left-3 -z-10 rounded-2xl bg-linear-to-br from-accent via-primary/20 to-primary/45 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 motion-reduce:transform-none"
+        className={`absolute inset-x-0 top-0 h-[4px] bg-linear-to-r from-[#EAD1A7] via-[#C6A36A] to-[#896531] transition-opacity duration-500 ${
+          active ? "opacity-100" : "opacity-0"
+        }`}
       />
-      <article
-        className={`relative flex w-full min-w-0 flex-col rounded-2xl border p-5 transition-colors duration-300 sm:p-6 ${featured ? "border-primary/25 bg-linear-to-br from-white to-accent" : "border-border bg-white group-hover:border-primary/30"}`}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="font-heading text-xl font-bold text-secondary">
-            {tier.name}
-          </h3>
-        </div>
-        <p className="mt-5 font-heading text-[clamp(2.5rem,4vw,3.5rem)] font-bold leading-none tracking-tighter text-primary">
-          {tier.rate}
-          <span className="text-2xl">%</span>
-        </p>
-        <p className="mt-2 text-xs text-muted">Illustrative commission rate</p>
-        <div className="mt-5 border-y border-primary/10 py-4">
-          <p className="text-[11px] text-muted">Monthly qualifying sales</p>
-          <p className="mt-1 text-sm font-semibold text-secondary">
-            {tier.range}
-          </p>
-        </div>
-        <ul className="mt-5 flex-1 space-y-3">
-          {tier.perks.map((perk) => (
-            <li
-              key={perk}
-              className="flex items-start gap-2 text-sm leading-relaxed text-secondary"
-            >
-              <Check
-                size={16}
-                strokeWidth={2}
-                className="mt-0.5 shrink-0 text-primary"
-                aria-hidden="true"
-              />
-              {perk}
-            </li>
-          ))}
-        </ul>
-        <Link
-          href="/contact"
-          className={
-            featured
-              ? "btn-primary mt-7 w-full px-3!"
-              : "mt-7 inline-flex h-12 w-full items-center justify-center rounded-full border border-primary/20 bg-primary px-3 text-sm font-semibold text-white transition-colors hover:bg-primary hover:text-white"
-          }
+
+      {/* Subtle Texture */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 -z-10 h-40 w-40 bg-[radial-gradient(rgba(153,115,58,0.20)_0.8px,transparent_0.8px)] [background-size:13px_13px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_75%)]"
+      />
+
+      {/* Tier Heading */}
+
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-heading text-[22px] leading-tight font-bold tracking-[-0.04em] text-[#211D18]">
+          {tier.name}
+        </h3>
+
+        {/* Tier Indicator */}
+
+        <div
+          aria-label={`Level ${index + 1} of ${tiers.length}`}
+          className="flex h-6 items-end gap-1"
         >
-          Become a Partner
-        </Link>
-      </article>
-    </div>
+          {tiers.map((level, levelIndex) => (
+            <span
+              key={level.name}
+              className={`w-1.5 rounded-full transition-colors duration-300 ${
+                levelIndex <= index ? "bg-[#B99051]" : "bg-[#E9DFCE]"
+              }`}
+              style={{
+                height: `${8 + levelIndex * 5}px`,
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Commission Rate */}
+
+      <div className="mt-6">
+        <p className="font-heading text-[52px] leading-none font-extrabold tracking-[-0.065em] text-[#211D18]">
+          {tier.rate}
+
+          <span className="ml-1 text-[30px] font-bold text-[#A48250]">%</span>
+        </p>
+
+        <p className="mt-2 font-sans text-[13px] font-medium text-[#746B5E]">
+          Illustrative commission rate
+        </p>
+      </div>
+
+      {/* Monthly Requirements */}
+
+      <div className="my-5 border-y border-[#E5D8C1] py-4">
+        <p className="font-sans text-[11px] font-semibold tracking-[0.05em] text-[#81735E] uppercase">
+          Monthly Qualifying Sales
+        </p>
+
+        <p className="mt-1.5 font-sans text-[14px] font-bold text-[#352B1D]">
+          {tier.range}
+        </p>
+      </div>
+
+      {/* Benefits */}
+
+      <ul className="flex-1 space-y-3">
+        {tier.perks.map((perk) => (
+          <li
+            key={perk}
+            className="flex items-start gap-2.5 font-sans text-[14px] leading-relaxed font-medium text-[#625747]"
+          >
+            <span className="mt-0.5 flex size-[19px] shrink-0 items-center justify-center rounded-full bg-[#F0DFC0] text-[#765323]">
+              <Check size={12} strokeWidth={2.4} aria-hidden="true" />
+            </span>
+
+            {perk}
+          </li>
+        ))}
+      </ul>
+
+      {/* CTA */}
+
+      <Link
+        href="/contact"
+        className={
+          active
+            ? "btn-primary mt-7 h-12 w-full px-3! text-[14px]"
+            : "mt-7 inline-flex h-12 w-full items-center justify-center rounded-full border border-[#DCC9A8] bg-[#FAF7F0] px-3 font-sans text-[14px] font-bold text-[#49371F] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F0DFC0]"
+        }
+      >
+        Become a Partner
+      </Link>
+    </article>
   );
 }
 
-function CommissionTiers() {
+/* ==========================================
+   COMMISSION TIERS
+========================================== */
+
+function CommissionTiers({
+  activeTier,
+}: {
+  activeTier: (typeof tiers)[number];
+}) {
   return (
     <section
       id="commission-tiers"
       aria-labelledby="commission-heading"
-      className="scroll-mt-32 px-4 sm:px-6 lg:px-8 "
+      className="scroll-mt-[calc(var(--header-offset,88px)+24px)] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
+        {/* Heading */}
+
         <header data-aos="fade-up" className="text-center">
-          <h2 id="commission-heading" className="section-heading">
-            Your Reach. <span className="text-primary">Your Rewards.</span>
+          <h2
+            id="commission-heading"
+            className="section-heading text-[#211D18]"
+          >
+            Your Reach.{" "}
+            <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+              Your Rewards.
+            </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+
+          <p className="mx-auto mt-3 max-w-xl font-sans text-[15px] leading-relaxed font-medium text-[#746B5E] sm:text-[17px]">
             Four illustrative partner levels, with benefits that grow alongside
             qualifying referrals.
           </p>
         </header>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+
+        {/* Commission Cards */}
+
+        <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
           {tiers.map((tier, index) => (
-            <CommissionCard key={tier.name} tier={tier} index={index} />
+            <CommissionCard
+              key={tier.name}
+              tier={tier}
+              index={index}
+              active={activeTier.name === tier.name}
+            />
           ))}
         </div>
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-primary/10 bg-accent-light p-4">
+
+        {/* Program Disclaimer */}
+
+        <div className="mx-auto mt-7 flex max-w-4xl items-start justify-center gap-2.5">
           <ShieldCheck
-            size={19}
+            size={18}
             strokeWidth={1.7}
-            className="mt-0.5 shrink-0 text-primary"
+            className="mt-0.5 shrink-0 text-[#A48250]"
           />
-          <p className="text-xs leading-relaxed text-muted">
+
+          <p className="font-sans text-[12px] leading-[1.75] font-medium text-[#746B5E] sm:text-[13px]">
             Rates and benefits are illustrative. Final eligibility, commission
             terms, discount codes and partner resources are subject to the
             approved partner agreement.
@@ -390,47 +817,70 @@ function CommissionTiers() {
   );
 }
 
+/* ==========================================
+   PARTNER BENEFITS
+========================================== */
+
 function PartnerBenefits() {
   return (
     <section
       aria-labelledby="benefits-heading"
-      className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
+      className="px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[30px] border border-[#E7DCC8] bg-linear-to-br from-[#FCF9F3] via-[#FAF5EB] to-[#F3E6CF] px-5 py-9 sm:px-8 sm:py-12 lg:px-12">
+        {/* Ambient Highlight */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[550px] rounded-full bg-[radial-gradient(circle,rgba(217,183,127,0.25)_0%,transparent_70%)]"
+        />
+
+        {/* Section Header */}
+
         <header data-aos="fade-up" className="text-center">
-          <h2 id="benefits-heading" className="section-heading">
-            More Than <span className="text-primary">a Referral.</span>
+          <h2 id="benefits-heading" className="section-heading text-[#211D18]">
+            More Than{" "}
+            <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+              a Referral.
+            </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+
+          <p className="mx-auto mt-3 max-w-lg font-sans text-[15px] leading-relaxed font-medium text-[#746B5E] sm:text-[17px]">
             Resources and support for responsible research partnerships.
           </p>
         </header>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+
+        {/* Benefits Grid */}
+
+        <div className="mt-9 grid grid-cols-1 gap-px overflow-hidden rounded-[22px] border border-[#E5D8C1] bg-[#E5D8C1] sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map(({ icon: Icon, title, description }, index) => (
-            <div
+            <article
               key={title}
               data-aos="fade-up"
-              data-aos-delay={(index % 3) * 100}
-              className="group relative isolate flex h-full min-w-0 pb-2 pr-2"
+              data-aos-delay={(index % 3) * 80}
+              className="group relative flex min-w-0 flex-col bg-[#FCF9F3] p-6 transition-colors duration-300 hover:bg-[#FFFDF9] sm:p-7 lg:p-8"
             >
-              <div
+              {/* Icon */}
+
+              <Icon
+                size={31}
+                strokeWidth={1.5}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 right-0 bottom-0 left-3 -z-10 rounded-2xl bg-linear-to-br from-accent via-primary/15 to-primary/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 motion-reduce:transform-none"
+                className="text-[#A48250] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transform-none"
               />
-              <article className="relative flex w-full flex-col rounded-2xl border border-border bg-white p-5 transition-colors duration-300 group-hover:border-primary/30 sm:p-7">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-light text-primary transition-colors group-hover:bg-accent">
-                    <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
-                  </span>
-                </div>
-                <h3 className="mt-5 font-heading text-lg font-bold tracking-tight text-secondary transition-colors group-hover:text-primary sm:text-xl">
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm leading-[1.75] text-muted">
-                  {description}
-                </p>
-              </article>
-            </div>
+
+              {/* Title */}
+
+              <h3 className="mt-5 font-heading text-[20px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[22px]">
+                {title}
+              </h3>
+
+              {/* Description */}
+
+              <p className="mt-2 max-w-sm font-sans text-[14px] leading-[1.8] font-medium text-[#746B5E] sm:text-[15px]">
+                {description}
+              </p>
+            </article>
           ))}
         </div>
       </div>
@@ -438,12 +888,76 @@ function PartnerBenefits() {
   );
 }
 
+/* ==========================================
+   PARTNER PROGRAM PAGE
+========================================== */
+
 export default function PartnerProgramPage() {
+  const [referralSales, setReferralSales] = useState(5000);
+
+  const activeTier =
+    [...tiers].reverse().find((tier) => referralSales >= tier.minimum) ||
+    tiers[0];
+
   return (
-    <main className="min-h-screen overflow-hidden bg-white">
-      <PartnerHero />
-      <CommissionTiers />
+    <main className="min-h-screen overflow-hidden bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+      <PartnerHero
+        referralSales={referralSales}
+        setReferralSales={setReferralSales}
+        activeTier={activeTier}
+      />
+
+      <CommissionTiers activeTier={activeTier} />
+
       <PartnerBenefits />
+
+      {/* Custom Premium Range Slider */}
+
+      <style jsx global>{`
+        .pep-earnings-slider::-webkit-slider-thumb {
+          appearance: none;
+          width: 23px;
+          height: 23px;
+          border-radius: 50%;
+          border: 4px solid #fffdf9;
+          background: linear-gradient(135deg, #d9b77f, #896531);
+          box-shadow:
+            0 0 0 1px #c6a36a,
+            0 3px 10px rgba(137, 101, 49, 0.25);
+          cursor: grab;
+          transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+        }
+
+        .pep-earnings-slider::-webkit-slider-thumb:hover {
+          transform: scale(1.15);
+          box-shadow:
+            0 0 0 5px rgba(198, 163, 106, 0.16),
+            0 3px 12px rgba(137, 101, 49, 0.3);
+        }
+
+        .pep-earnings-slider:active::-webkit-slider-thumb {
+          cursor: grabbing;
+          transform: scale(1.1);
+        }
+
+        .pep-earnings-slider::-moz-range-thumb {
+          width: 15px;
+          height: 15px;
+          border-radius: 50%;
+          border: 4px solid #fffdf9;
+          background: linear-gradient(135deg, #d9b77f, #896531);
+          box-shadow:
+            0 0 0 1px #c6a36a,
+            0 3px 10px rgba(137, 101, 49, 0.25);
+          cursor: grab;
+        }
+
+        .pep-earnings-slider:active::-moz-range-thumb {
+          cursor: grabbing;
+        }
+      `}</style>
     </main>
   );
 }

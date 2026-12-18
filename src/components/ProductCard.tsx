@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Eye, FlaskConical } from "lucide-react";
+import { Plus, Eye, FlaskConical, FileCheck2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import type { Product } from "@/data/products";
 
@@ -105,6 +105,16 @@ export default function ProductCard({
               />
             </div>
           )}
+        </Link>
+
+        {/* View COA */}
+
+        <Link
+          href="/coa"
+          aria-label="View COA"
+          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/70 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#49371f] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#d9b77f] hover:bg-[#f7ecda] sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
+        >
+          View COA
         </Link>
 
         {/* Quick View */}

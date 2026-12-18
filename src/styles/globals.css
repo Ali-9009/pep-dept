@@ -93,6 +93,9 @@
 }
 
 
+
+
+
 /* Global Header Offset */
 
 :root {
@@ -193,4 +196,252 @@
   flex-wrap: nowrap;
   align-items: center;
   white-space: nowrap;
+}
+
+
+
+
+
+
+/* ==========================================
+   PAGE HERO ANIMATIONS
+========================================== */
+
+.page-hero-float {
+  animation: pageHeroFloat 6s ease-in-out infinite;
+}
+
+.page-hero-float-reverse {
+  animation: pageHeroFloatReverse 7s ease-in-out infinite;
+}
+
+.page-hero-product {
+  animation: pageHeroProduct 5.5s ease-in-out infinite;
+}
+
+@keyframes pageHeroFloat {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes pageHeroFloatReverse {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 8px;
+  }
+}
+
+@keyframes pageHeroProduct {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  50% {
+    translate: 0 -12px;
+    rotate: 2deg;
+  }
+}
+
+/* Research Chart */
+
+.page-chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: pageChartDraw 5s ease-in-out infinite;
+}
+
+@keyframes pageChartDraw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  55%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+.page-chart-area {
+  animation: pageChartArea 5s ease-in-out infinite;
+}
+
+@keyframes pageChartArea {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  55%,
+  85% {
+    opacity: 1;
+  }
+}
+
+.page-chart-point {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pageChartPoint 2s ease-in-out infinite;
+}
+
+@keyframes pageChartPoint {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.4);
+  }
+}
+
+/* COA Verification Checks */
+
+.page-report-check {
+  animation: pageReportCheck 4s ease-in-out infinite;
+}
+
+@keyframes pageReportCheck {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.9);
+  }
+
+  20%,
+  75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* FAQ Typing Animation */
+
+.page-typing-dot {
+  animation: pageTypingDot 1.4s ease-in-out infinite;
+}
+
+@keyframes pageTypingDot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-float,
+  .page-hero-float-reverse,
+  .page-hero-product,
+  .page-chart-line,
+  .page-chart-area,
+  .page-chart-point,
+  .page-report-check,
+  .page-typing-dot {
+    animation: none !important;
+  }
+
+  .page-chart-line {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+/* ==========================================
+   FAQ SLIDING NAVIGATION
+========================================== */
+
+.faq-topics {
+  --slide-position: 0%;
+}
+
+.faq-slider {
+  transform: translate3d(var(--slide-position), 0, 0);
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Selected Category */
+
+main:has(#research:target) .faq-topics {
+  --slide-position: 0%;
+}
+
+main:has(#orders:target) .faq-topics {
+  --slide-position: 100%;
+}
+
+main:has(#documentation:target) .faq-topics {
+  --slide-position: 200%;
+}
+
+/* Smooth Hover Movement */
+
+@media (hover: hover) {
+  main .faq-topics:has(.faq-topic:nth-of-type(1):hover) {
+    --slide-position: 0%;
+  }
+
+  main .faq-topics:has(.faq-topic:nth-of-type(2):hover) {
+    --slide-position: 100%;
+  }
+
+  main .faq-topics:has(.faq-topic:nth-of-type(3):hover) {
+    --slide-position: 200%;
+  }
+}
+
+/* Keyboard Navigation */
+
+main .faq-topics:has(.faq-topic:nth-of-type(1):focus-visible) {
+  --slide-position: 0%;
+}
+
+main .faq-topics:has(.faq-topic:nth-of-type(2):focus-visible) {
+  --slide-position: 100%;
+}
+
+main .faq-topics:has(.faq-topic:nth-of-type(3):focus-visible) {
+  --slide-position: 200%;
+}
+
+/* Smooth Category Scrolling */
+
+html:has(.faq-topics) {
+  scroll-behavior: smooth;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-slider {
+    transition: none;
+  }
+
+  html:has(.faq-topics) {
+    scroll-behavior: auto;
+  }
 }

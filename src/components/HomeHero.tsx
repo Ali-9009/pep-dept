@@ -186,7 +186,7 @@ export default function HomeHero({ heroFeatures }: HomeHeroProps) {
 
         <div className="pointer-events-none relative mt-5 aspect-[1.15] w-full select-none [mask-image:linear-gradient(to_bottom,transparent_0%,black_15%)] sm:mx-auto sm:max-w-[620px] lg:mt-[calc(var(--top-bar-height)-var(--header-offset))] lg:aspect-auto lg:max-w-none lg:[mask-image:none]">
           <Image
-            src="/assets-d/hero.png"
+            src="/assets-d/hero-vial.png"
             alt="Pep Dept. research peptide vials surrounded by a flowing golden water ribbon"
             fill
             priority

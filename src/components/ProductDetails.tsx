@@ -182,7 +182,7 @@ function Packs({
       <div className="mt-6 mb-4">
         <h2
           id="packs-title"
-          className="font-heading text-sm font-bold text-[#1C1917] sm:text-base"
+          className="font-heading text-sm font-bold text-[#211D18] sm:text-base"
         >
           Bundle &amp; Save
         </h2>
@@ -193,26 +193,25 @@ function Packs({
           const selected = selectedPack === item.quantity;
           const unavailable = item.quantity > stock;
 
-          const bottleCount = Math.min(item.quantity, 5);
+          const bottleCount = Math.min(item.quantity, 7);
 
           const bottlePositions = [
-            { x: 0, y: 0, z: 6 },
-            { x: -7, y: 2, z: 5 },
-            { x: 7, y: 2, z: 5 },
-            { x: -14, y: 4, z: 4 },
-            { x: 14, y: 4, z: 4 },
+            { x: 0, y: 0, z: 8 },
+            { x: -9, y: 2, z: 7 },
+            { x: 9, y: 2, z: 7 },
+            { x: -17, y: 4, z: 6 },
+            { x: 17, y: 4, z: 6 },
+            { x: -24, y: 6, z: 5 },
+            { x: 24, y: 6, z: 5 },
           ];
 
-          const positions =
-            bottleCount === 2
-              ? [
-                  { x: -5, y: 0, z: 6 },
-                  { x: 5, y: 2, z: 5 },
-                ]
-              : bottlePositions.slice(0, bottleCount);
+          const positions = bottlePositions.slice(0, bottleCount);
 
           const discountedUnitPrice =
-            Math.round(price * (1 - item.discountPercent / 100) * 100) / 100;
+            Math.round(
+              ((price * (item.quantity - item.freeQuantity)) / item.quantity) *
+                100
+            ) / 100;
 
           return (
             <button
@@ -221,34 +220,38 @@ function Packs({
               disabled={unavailable}
               aria-pressed={selected}
               onClick={() => setSelectedPack(item.quantity)}
-              className={`group relative flex min-w-0 items-center gap-2 overflow-hidden rounded-[16px] border p-2.5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-3 sm:p-3 ${
+              className={`group relative flex min-w-0 items-center gap-2 overflow-hidden rounded-[17px] border p-2.5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-3 sm:p-3.5 ${
                 selected
-                  ? "border-[#c6a36a] bg-linear-to-br from-[#faf2e3] to-[#f0dfc0] shadow-[0_3px_10px_rgba(145,105,45,0.07)]"
-                  : "border-[#e9e1d5] bg-[#fdfbf7] enabled:hover:border-[#cfb17e] enabled:hover:bg-[#f8f1e5]"
+                  ? "border-[#C6A36A] bg-linear-to-br from-[#FAF2E3] to-[#F0DFC0] shadow-[0_3px_12px_rgba(145,105,45,0.09)]"
+                  : "border-[#E9E1D5] bg-[#FDFBF7] enabled:hover:border-[#CFB17E] enabled:hover:bg-[#F8F1E5]"
               }`}
             >
               {/* Selection Indicator */}
+
               <span
                 aria-hidden="true"
-                className={`absolute top-2 right-2 flex size-3.5 items-center justify-center rounded-full border transition-colors duration-300 ${
+                className={`absolute top-2 right-2 z-20 flex size-3.5 items-center justify-center rounded-full border transition-all duration-300 ${
                   selected
-                    ? "border-[#ad864b] bg-white"
-                    : "border-[#d8cdbb] bg-white/60"
+                    ? "border-[#AD864B] bg-white"
+                    : "border-[#D8CDBB] bg-white/70"
                 }`}
               >
-                {selected && (
-                  <span className="size-2 rounded-full bg-[#ae8549]" />
-                )}
+                <span
+                  className={`size-2 rounded-full bg-[#AE8549] transition-transform duration-300 ${
+                    selected ? "scale-100" : "scale-0"
+                  }`}
+                />
               </span>
 
               {/* Vial Composition */}
-              <span className="relative hidden h-16 w-16 shrink-0 items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5 min-[380px]:flex sm:h-15 sm:w-20">
+
+              <span className="relative hidden h-14 w-[64px] shrink-0 items-center justify-center transition-transform duration-500 ease-out group-hover:-translate-y-0.5 min-[380px]:flex sm:w-[82px]">
                 {positions.map((position, index) => (
                   <span
                     key={index}
-                    className="absolute h-[60px] w-[32px] sm:h-19 sm:w-[40px]"
+                    className="absolute h-[64px] w-[34px] sm:h-[76px] sm:w-[40px]"
                     style={{
-                      left: `calc(50% + ${position.x}px)`,
+                      left: `calc(50% + ${position.x * 0.85}px)`,
                       bottom: `${position.y}px`,
                       transform: "translateX(-50%)",
                       zIndex: position.z,
@@ -258,7 +261,7 @@ function Packs({
                       src="/assets-d/pack.png"
                       alt=""
                       fill
-                      sizes="(min-width: 640px) 40px, 32px"
+                      sizes="(min-width: 640px) 40px, 34px"
                       className="object-contain object-bottom drop-shadow-sm"
                     />
                   </span>
@@ -266,29 +269,36 @@ function Packs({
               </span>
 
               {/* Pack Details */}
+
               <span className="flex min-w-0 flex-col items-start">
-                <span className="pr-3 font-heading text-[14px] leading-tight font-extrabold tracking-[-0.025em] text-[#352b1d] sm:text-[15px]">
+                {/* Pack Label */}
+
+                <span className="pr-3 font-heading text-[14px] leading-tight font-extrabold tracking-[-0.035em] whitespace-nowrap text-[#352B1D] sm:text-[16px]">
                   {item.label}
                 </span>
 
-                {/* Unit Price */}
-                <span className="mt-1 font-sans text-[12px] leading-tight font-medium text-[#756a58] sm:text-[13px]">
-                  <strong className="font-bold text-[#49381e]">
+                {/* Discounted Unit Price */}
+
+                <span className="mt-1.5 font-sans text-[12px] leading-tight font-medium text-[#756A58] sm:text-[13px]">
+                  <strong className="font-bold text-[#49381E] tabular-nums">
                     {formatMoney(discountedUnitPrice)}
                   </strong>{" "}
                   each
                 </span>
 
-                {/* Savings */}
+                {/* Free Vials Badge */}
+
                 <span
-                  className={`mt-1.5 inline-flex items-center rounded-md px-2 py-1 font-sans text-[11px] leading-none font-bold whitespace-nowrap ${
-                    item.discountPercent > 0
-                      ? "bg-[#e9d3a9] text-[#654619]"
-                      : "bg-[#eee9df] text-[#746955]"
+                  className={`mt-2 inline-flex items-center justify-center rounded-md border px-2 py-1 font-sans text-[11px] leading-none font-bold whitespace-nowrap transition-all duration-300 sm:px-2.5 sm:text-[12px] ${
+                    item.freeQuantity > 0
+                      ? selected
+                        ? "border-[#D4AF73] bg-[#E5C58E] text-[#493113]"
+                        : "border-[#E9D4AC] bg-[#F5E8CF] text-[#805D2D]"
+                      : "border-[#E8E0D2] bg-[#F1ECE3] text-[#746955]"
                   }`}
                 >
-                  {item.discountPercent > 0
-                    ? `Save ${item.discountPercent}%`
+                  {item.freeQuantity > 0
+                    ? `${item.freeQuantity} Free`
                     : "Standard"}
                 </span>
               </span>

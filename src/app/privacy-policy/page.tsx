@@ -1,96 +1,118 @@
+import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "Discover how Pursuit Biolabs collects, manages, and protects your personal information and respects your privacy choices.",
+    "Learn how Pep Dept. collects, uses, and protects your personal information when you browse our website, create an account, or purchase research compounds.",
 };
 
 const sections = [
   {
     title: "Privacy Overview",
     paragraphs: [
-      "At Pursuit Biolabs, we value your privacy and are committed to protecting personal information shared through our website, customer support channels, and ordering process.",
-      "This Privacy Policy outlines how we collect, process, protect, and share your information, along with the choices available to you.",
+      "At Pep Dept., we respect your privacy and recognize the importance of protecting your personal information. We are committed to handling your information responsibly and maintaining transparency throughout your experience with us.",
+      "This Privacy Policy explains how we collect, use, store, and share information when you visit our website, create an account, purchase research compounds, or communicate with our team.",
     ],
   },
   {
-    title: "Information Collection",
+    title: "Information We Collect",
     paragraphs: [
-      "We may collect personal information when you create an account, place an order, or communicate with our support team. This may include your name, email address, billing details, shipping information, and payment-related information.",
-      "Certain technical information may also be collected automatically, including your IP address, browser type, device details, referral sources, and website activity.",
+      "We may collect information that you provide directly to us, as well as certain information collected automatically when you interact with our website.",
+      "The types of information we may collect include:",
+    ],
+    items: [
+      "Personal identification details, including your name, email address, and telephone number.",
+      "Billing and shipping addresses associated with your orders.",
+      "Account information, order history, and transaction details.",
+      "Payment-related information necessary to complete purchases.",
+      "Communications submitted through our contact forms or customer support channels.",
+      "Technical information, including IP addresses, browser types, device information, and browsing activity.",
     ],
   },
   {
     title: "How We Use Your Information",
     paragraphs: [
-      "We use collected information to support our operations, improve your experience, and maintain the security and reliability of our services.",
+      "Pep Dept. uses the information we collect to operate our website, fulfill orders, provide customer assistance, and improve the overall experience of our customers and research community.",
+      "We may use your information for the following purposes:",
     ],
     items: [
-      "Process payments and fulfill product orders.",
-      "Provide order updates and customer assistance.",
-      "Respond to research-related documentation inquiries.",
-      "Prevent fraudulent activity and unauthorized access.",
-      "Improve website functionality and user experience.",
+      "Process transactions, confirm purchases, and fulfill orders.",
+      "Provide shipping notifications, tracking information, and order updates.",
+      "Create and maintain customer accounts.",
+      "Respond to product inquiries and requests for research documentation or Certificates of Analysis (COAs).",
+      "Provide customer support and resolve order-related concerns.",
+      "Detect fraudulent transactions and prevent unauthorized account activity.",
+      "Improve website performance, functionality, and customer experience.",
+      "Maintain business records and comply with applicable legal obligations.",
     ],
   },
   {
-    title: "Cookies & Analytics",
+    title: "Cookies & Tracking Technologies",
     paragraphs: [
-      "Pursuit Biolabs may use cookies and similar technologies to maintain website functionality, remember preferences, analyze visitor activity, and improve browsing experiences.",
-      "You can manage cookie preferences through your browser settings. Disabling certain cookies may affect the availability of some website features.",
+      "Pep Dept. may use cookies and similar technologies to support essential website functionality, remember your preferences, maintain shopping cart information, and understand how visitors interact with our website.",
+      "These technologies help us identify opportunities to improve website performance and provide a more convenient browsing experience.",
+      "You may manage, restrict, or disable cookies through your browser settings. Disabling certain cookies may affect features such as account access, shopping cart functionality, and checkout.",
     ],
   },
   {
-    title: "Information Sharing",
+    title: "Information Sharing & Disclosure",
     paragraphs: [
-      "We do not sell personal information. Your information may be shared with third-party service providers where reasonably necessary to support our business operations.",
+      "Pep Dept. does not sell your personal information. We may share information with third-party service providers when reasonably necessary to deliver our services and operate our business.",
+      "Depending on the nature of your interaction with us, these parties may include:",
     ],
     items: [
-      "Payment processing providers.",
-      "Shipping and fulfillment partners.",
-      "Website hosting and technical service providers.",
-      "Legal or regulatory authorities when disclosure is required.",
+      "Payment processors responsible for facilitating transactions.",
+      "Shipping carriers and fulfillment partners responsible for delivering orders.",
+      "Website hosting, infrastructure, and technical service providers.",
+      "Analytics and communication service providers supporting our website operations.",
+      "Government agencies, regulatory authorities, or other parties when disclosure is required by applicable law.",
     ],
   },
   {
     title: "Information Security",
     paragraphs: [
-      "We implement reasonable administrative, technical, and organizational measures designed to protect personal information against unauthorized access, disclosure, alteration, or misuse.",
-      "While we take reasonable precautions, no online platform or electronic storage system can guarantee absolute security.",
+      "We take reasonable administrative, technical, and organizational precautions to protect personal information against unauthorized access, loss, alteration, disclosure, and misuse.",
+      "While we work to maintain appropriate safeguards, no method of electronic transmission or online data storage can guarantee complete security.",
+      "Customers are encouraged to maintain strong account passwords, keep their login credentials confidential, and notify our team if they become aware of unauthorized account activity.",
     ],
   },
   {
     title: "Data Retention",
     paragraphs: [
-      "Personal information is retained only for as long as reasonably necessary to fulfill orders, maintain business records, provide customer support, comply with legal obligations, and resolve disputes.",
+      "Pep Dept. retains personal information for as long as reasonably necessary to fulfill the purposes described in this Privacy Policy.",
+      "Retention periods may vary depending on the type of information, the nature of your relationship with us, and applicable legal, accounting, and operational requirements.",
+      "Certain records may be retained to complete transactions, provide ongoing customer support, resolve disputes, prevent fraud, and satisfy legal obligations.",
     ],
   },
   {
-    title: "Your Privacy Rights",
+    title: "Your Privacy Rights & Choices",
     paragraphs: [
-      "Depending on your jurisdiction and applicable laws, you may have certain rights regarding the personal information we maintain.",
+      "Depending on your location and applicable privacy laws, you may have certain rights regarding the personal information that Pep Dept. collects and maintains.",
+      "These rights may include the ability to:",
     ],
     items: [
-      "Request access to your personal information.",
-      "Request corrections to inaccurate information.",
-      "Request deletion of eligible personal data.",
-      "Request restrictions on certain data processing activities.",
-      "Manage communication and privacy preferences.",
+      "Request access to the personal information associated with your account.",
+      "Request corrections to inaccurate or incomplete personal information.",
+      "Request deletion of eligible personal information.",
+      "Request restrictions on certain processing activities.",
+      "Manage your communication preferences and unsubscribe from promotional emails.",
+      "Manage cookies and other tracking technologies through your browser settings.",
     ],
   },
   {
-    title: "Privacy Policy Updates",
+    title: "Changes to This Privacy Policy",
     paragraphs: [
-      "Pursuit Biolabs may update this Privacy Policy periodically to reflect changes in our services, business practices, or applicable legal requirements.",
-      "Any revisions will be published on this page with an updated revision date.",
+      "Pep Dept. may periodically revise this Privacy Policy to reflect changes in our website, services, business operations, or applicable legal requirements.",
+      "Any revisions will be published on this page along with an updated revision date. We encourage you to review this Privacy Policy periodically to stay informed about how your information is handled.",
     ],
   },
   {
     title: "Contact & Privacy Requests",
     paragraphs: [
-      "For questions about this Privacy Policy or requests concerning your personal information, please reach out to the Pursuit Biolabs support team through our Contact page.",
-      "Privacy-related requests will be reviewed in accordance with applicable legal requirements.",
+      "If you have any questions about this Privacy Policy, our information handling practices, or your privacy rights, please contact the Pep Dept. support team through our Contact page.",
+      "When submitting a privacy-related request, please provide sufficient information to help us identify your account and understand your request. We may require additional information to verify your identity before processing certain requests.",
+      "We will review and respond to privacy-related inquiries in accordance with applicable legal requirements.",
     ],
   },
 ];
@@ -100,7 +122,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       sections={sections}
-      lastUpdated="December 7, 2026"
+      lastUpdated="December 18, 2026"
     />
   );
 }

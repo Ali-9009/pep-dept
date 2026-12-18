@@ -1,21 +1,16 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowUpRight, FileCheck2 } from "lucide-react";
-
 import CardSlider from "@/components/CardSlider";
 import CTASection from "@/components/CTASection";
 import Faqs from "@/components/Faqs";
-import Hero from "@/components/Hero";
 import HowItWork from "@/components/HowItWork";
 import ProductGrid from "@/components/ProductGrid";
 import USShippingCoverage from "@/components/shipping/USShippingCoverage";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import ProductVerification from "@/components/ProductVerification";
 import LaboratoryTransparency from "@/components/LaboratoryTransparency";
 import BenefitsMarquee from "@/components/BenefitsMarquee";
 import HomeHero from "@/components/HomeHero";
 import ProductVerificationNew from "@/components/ProductVerificationNew";
 import SameDayDispatch from "@/components/SameDayDispatch";
+import VerificationCenter from "@/components/VerificationCenter";
 
 const heroFeatures = [
   {
@@ -51,11 +46,11 @@ export default function HomePage() {
 
       <WhyChooseUs />
 
+      <VerificationCenter />
+      
       <CardSlider />
 
       <HowItWork />
-
-      <ProductVerification />
 
       <ProductVerificationNew />
 

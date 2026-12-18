@@ -1,27 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import type { FormEvent } from "react";
+import type { FormEvent, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import Link from "next/link";
+
 import {
   ArrowUpRight,
   Mail,
   MapPin,
+  Phone,
   MessageCircle,
+  Clock3,
   Send,
   FileCheck2,
-  Headphones,
+  PackageSearch,
   CheckCircle2,
-  Info,
+  Navigation,
 } from "lucide-react";
 
 import CustomSelect from "@/components/CustomSelect";
 import PageHero from "@/components/PageHero";
 
-const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
-const contactLocation = process.env.NEXT_PUBLIC_CONTACT_LOCATION || "";
-const whatsapp = process.env.NEXT_PUBLIC_CONTACT_WHATSAPP || "";
+/* ==========================================
+   CONTACT INFORMATION
+========================================== */
+
+const contactEmail = "help@rivnresearch.com";
+
+const contactPhone = "(615) 866-6338";
+
+const phoneNumber = "+16158666338";
+
+const contactLocation = "710 Nashville Pike Ste 104, Gallatin, TN 37066";
+
+const contactHours = "Mon–Fri, 9:00 AM–5:00 PM CST";
+
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactLocation)}`;
+
+/* ==========================================
+   CONTACT SUBJECTS
+========================================== */
 
 const subjects = [
   "Product Information",
@@ -31,64 +50,89 @@ const subjects = [
   "General Questions",
 ];
 
+/* ==========================================
+   FORM STYLES
+========================================== */
+
 const inputClass =
-  "h-12 w-full rounded-xl border border-border bg-white px-4 font-sans text-sm text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "h-[52px] w-full rounded-2xl border border-[#E6DCCB] bg-[#FAF7F0] px-4 font-sans text-base font-medium text-[#29251F] transition-all duration-300 outline-none placeholder:text-[#958875] hover:border-[#D6BE94] focus:border-[#C6A36A] focus:bg-white focus:shadow-[0_0_0_4px_rgba(198,163,106,0.12)] sm:text-[15px]";
 
-const labelClass = "mb-2 block font-sans text-sm font-medium text-secondary";
+const labelClass =
+  "mb-2.5 block font-sans text-[14px] font-bold text-[#352B1D]";
 
-function ContactMethod({ icon: Icon, title, description, href, external }: { icon: LucideIcon; title: string; description: string; href?: string; external?: boolean }) {
+/* ==========================================
+   CONTACT METHOD CARD
+========================================== */
+
+interface ContactMethodProps {
+  icon: LucideIcon;
+  title: string;
+  children: ReactNode;
+  href?: string;
+  external?: boolean;
+}
+
+function ContactMethod({
+  icon: Icon,
+  title,
+  children,
+  href,
+  external = false,
+}: ContactMethodProps) {
   const content = (
     <>
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-white/80 text-primary transition-colors duration-300 group-hover:bg-accent">
-        <Icon size={23} strokeWidth={1.6} />
+      {/* Icon */}
+
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-[15px] border border-[#E5D1AC] bg-linear-to-br from-[#FFFDF9] to-[#F0DFC0] text-[#896531] shadow-[0_3px_8px_rgba(137,101,49,0.06)] transition-all duration-300 group-hover:border-[#D9B77F] group-hover:from-[#F5E9D5] group-hover:to-[#EAD1A7] sm:size-12">
+        <Icon size={22} strokeWidth={1.7} />
       </span>
 
+      {/* Content */}
+
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading text-base font-semibold text-secondary">
+        <h3 className="font-sans text-[11px] font-bold tracking-[0.12em] text-[#896531] uppercase">
           {title}
         </h3>
 
-        <p className="mt-1 font-sans text-xs leading-relaxed text-muted wrap-break-word sm:text-sm">
-          {description}
-        </p>
+        <div className="mt-1 font-sans text-[14px] leading-[1.6] font-semibold wrap-break-word text-[#30291F] sm:text-[15px]">
+          {children}
+        </div>
       </div>
+
+      {/* Arrow */}
 
       {href && (
         <ArrowUpRight
-          size={18}
+          size={19}
           strokeWidth={1.7}
-          className="shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="shrink-0 text-[#A48250] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       )}
     </>
   );
 
   const className =
-    "group flex min-w-0 items-center gap-3 rounded-2xl border border-primary/10 bg-white/60 p-4 transition-all duration-300 hover:border-primary/25 hover:bg-white";
+    "group flex min-w-0 items-center gap-3.5 rounded-[20px] border border-[#E9DFCE] bg-[#FFFDF9]/80 p-4 shadow-[0_3px_10px_rgba(112,80,30,0.025)] backdrop-blur-md transition-all duration-300 hover:border-[#D6BE94] hover:bg-white hover:shadow-[0_6px_18px_rgba(112,80,30,0.06)] sm:gap-4 sm:p-5";
 
   if (!href) {
     return <div className={className}>{content}</div>;
   }
 
-  if (external) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-      >
-        {content}
-      </a>
-    );
-  }
-
   return (
-    <Link href={href} className={className}>
+    <a
+      href={href}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className={className}
+    >
       {content}
-    </Link>
+    </a>
   );
 }
+
+/* ==========================================
+   CONTACT PAGE
+========================================== */
 
 export default function ContactPage() {
   const [form, setForm] = useState({
@@ -99,9 +143,17 @@ export default function ContactPage() {
   });
 
   const [notice, setNotice] = useState("");
-  const [hasError, setHasError] = useState(false);
 
-  const update = (event: { target: { name: string; value: string } }) => {
+  /* ==========================================
+     UPDATE FORM
+  ========================================== */
+
+  const update = (event: {
+    target: {
+      name: string;
+      value: string;
+    };
+  }) => {
     const { name, value } = event.target;
 
     setForm((previous) => ({
@@ -110,21 +162,18 @@ export default function ContactPage() {
     }));
 
     setNotice("");
-    setHasError(false);
   };
+
+  /* ==========================================
+     SUBMIT CONTACT FORM
+  ========================================== */
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (!event.currentTarget.reportValidity()) return;
 
-    if (!contactEmail) {
-      setHasError(true);
-      setNotice("Contact email is currently unavailable.");
-      return;
-    }
-
-    const subject = `[Pursuit Biolabs] ${form.subject}`;
+    const subject = `[Pep Dept.] ${form.subject}`;
 
     const body = `Name: ${form.name}
 Email: ${form.email}
@@ -135,123 +184,210 @@ ${form.message}`;
 
     window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    setHasError(false);
     setNotice("Your email draft is ready. Send it to complete your inquiry.");
   };
 
-const mapLocation = contactLocation || "Los Angeles, California, USA";
-
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+      {/* ==========================================
+          PAGE HERO
+      ========================================== */}
+
       <PageHero
-        breadcrumb="Contact"
         title="We're Here to"
         highlight="Help."
         description="Get in touch for product inquiries, orders, and support."
+        variant="contact"
       />
 
-      <section className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
-          {/* Contact Information */}
-          <aside className="relative isolate order-2 min-w-0 overflow-hidden rounded-3xl border border-primary/15 bg-linear-to-br from-accent-light via-accent-light to-accent p-5 sm:p-8 lg:order-1 lg:p-9">
-            {/* Background Grid */}
+      {/* ==========================================
+          MAIN CONTACT SECTION
+      ========================================== */}
+
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
+          {/* ==========================================
+              LEFT — CONTACT INFORMATION
+          ========================================== */}
+
+          <aside
+            data-aos="fade-up"
+            className="relative isolate order-2 flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#E7DCC8] bg-linear-to-br from-[#FCF9F3] via-[#FAF5EB] to-[#F1E3CB] p-5 shadow-[0_8px_30px_rgba(128,95,43,0.05)] sm:rounded-[32px] sm:p-8 lg:order-1 lg:p-9"
+          >
+            {/* Ambient Gold Glow */}
+
             <div
               aria-hidden="true"
-              className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
+              className="pointer-events-none absolute -right-32 -bottom-32 -z-10 size-[450px] rounded-full bg-[radial-gradient(circle,rgba(217,183,127,0.35)_0%,transparent_70%)]"
             />
 
-            {/* Ambient Glow */}
+            {/* Top Ivory Highlight */}
+
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -bottom-20 -z-10 size-80 rounded-full bg-primary/10 blur-[90px]"
+              className="pointer-events-none absolute -top-32 -left-32 -z-10 size-[400px] rounded-full bg-white/70 blur-[80px]"
             />
 
-            <h2 className="font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.04em] text-secondary">
-              Let's Start a <span className="text-primary">Conversation.</span>
-            </h2>
+            {/* Scientific Dot Texture */}
 
-            <p className="mt-3 max-w-sm font-sans text-sm leading-[1.8] text-muted sm:text-base">
-              Whether you have a question about our compounds or need help with
-              an order, we're here to assist.
-            </p>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(153,115,58,0.18)_0.8px,transparent_0.8px)] [background-size:16px_16px] [mask-image:linear-gradient(to_right,transparent_15%,black_100%)]"
+            />
 
-            {/* Contact Methods */}
+            {/* Contact Heading */}
+
+            <header>
+              <h2 className="font-heading text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.12] font-bold tracking-[-0.05em] text-[#211D18]">
+                Let&apos;s Start a{" "}
+                <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+                  Conversation.
+                </span>
+              </h2>
+
+              <p className="mt-3 max-w-sm font-sans text-[14px] leading-[1.8] font-medium text-[#746B5E] sm:text-[15px]">
+                Whether you have a question about our compounds or need help
+                with an order, we&apos;re here to assist.
+              </p>
+            </header>
+
+            {/* ==========================================
+                CONTACT DETAILS
+            ========================================== */}
+
             <div className="mt-7 space-y-3">
+              {/* Address */}
+
+              <ContactMethod
+                icon={MapPin}
+                title="Our Address"
+                href={mapUrl}
+                external
+              >
+                710 Nashville Pike Ste 104
+                <br />
+                Gallatin, TN 37066
+              </ContactMethod>
+
+              {/* Phone */}
+
+              <ContactMethod icon={Phone} title="Text or Call">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={`tel:${phoneNumber}`}
+                    className="transition-colors duration-300 hover:text-[#896531]"
+                  >
+                    {contactPhone}
+                  </a>
+
+                  <a
+                    href={`sms:${phoneNumber}`}
+                    aria-label="Send a text message"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E5D1AC] bg-[#F8F1E5] px-3 py-1.5 font-sans text-[11px] font-bold text-[#76572B] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F0DFC0]"
+                  >
+                    <MessageCircle size={13} strokeWidth={1.8} />
+                    Text Us
+                  </a>
+                </div>
+              </ContactMethod>
+
+              {/* Email */}
+
               <ContactMethod
                 icon={Mail}
                 title="Email Our Team"
-                description={contactEmail || "Email details coming soon."}
-                href={contactEmail ? `mailto:${contactEmail}` : undefined}
-              />
+                href={`mailto:${contactEmail}`}
+              >
+                {contactEmail}
+              </ContactMethod>
 
-              <ContactMethod
-                icon={Headphones}
-                title="Order Support"
-                description="Assistance with your orders and delivery."
-                href="/track-order"
-              />
+              {/* Business Hours */}
 
-              <ContactMethod
-                icon={FileCheck2}
-                title="Laboratory Documentation"
-                description="Explore available batch certificates."
-                href="/coa"
-              />
-
-              {whatsapp && (
-                <ContactMethod
-                  icon={MessageCircle}
-                  title="WhatsApp Support"
-                  description="Connect with our support team."
-                  href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
-                  external
-                />
-              )}
+              <ContactMethod icon={Clock3} title="Business Hours">
+                {contactHours}
+              </ContactMethod>
             </div>
 
-            {/* Location */}
-            <div className="mt-7 flex items-center gap-3 border-t border-primary/15 pt-6">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-primary">
-                <MapPin size={22} strokeWidth={1.7} />
-              </span>
+            {/* ==========================================
+                QUICK SUPPORT LINKS
+            ========================================== */}
 
-              <div>
-                <h3 className="font-heading text-sm font-semibold text-secondary">
-                  {contactLocation ? "Our Location" : "Shipping Coverage"}
-                </h3>
+            <div className="mt-auto pt-7">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#DCC9A8] pt-5">
+                {/* Track Order */}
 
-                <p className="mt-1 text-sm text-muted">
-                  {contactLocation || "United States"}
-                </p>
+                <Link
+                  href="/track-order"
+                  className="group/link inline-flex items-center gap-2 font-sans text-[13px] font-bold text-[#76572B] transition-colors duration-300 hover:text-[#211D18]"
+                >
+                  <PackageSearch size={17} strokeWidth={1.7} />
+                  Track Order
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.8}
+                    className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                  />
+                </Link>
+
+                {/* COA */}
+
+                <Link
+                  href="/coa"
+                  className="group/link inline-flex items-center gap-2 font-sans text-[13px] font-bold text-[#76572B] transition-colors duration-300 hover:text-[#211D18]"
+                >
+                  <FileCheck2 size={17} strokeWidth={1.7} />
+                  Lab Reports
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.8}
+                    className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                  />
+                </Link>
               </div>
             </div>
           </aside>
 
-          {/* Contact Form */}
+          {/* ==========================================
+              RIGHT — CONTACT FORM
+          ========================================== */}
+
           <section
+            data-aos="fade-up"
+            data-aos-delay="100"
             aria-labelledby="contact-form-heading"
-            className="order-1 min-w-0 rounded-3xl border border-border bg-white p-5 sm:p-8 lg:order-2 lg:p-10"
+            className="relative isolate order-1 min-w-0 rounded-[26px] border border-[#E7DCC8] bg-white p-5 shadow-[0_8px_30px_rgba(128,95,43,0.045)] sm:rounded-[32px] sm:p-8 lg:order-2 lg:p-10"
           >
             {/* Form Header */}
+
             <header className="mb-7">
               <h2
                 id="contact-form-heading"
-                className="font-heading text-2xl font-bold tracking-tight text-secondary sm:text-3xl"
+                className="font-heading text-[27px] leading-tight font-bold tracking-[-0.045em] text-[#211D18] sm:text-[34px]"
               >
-                Send Us a Message.
+                Send Us a{" "}
+                <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+                  Message.
+                </span>
               </h2>
 
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
+              <p className="mt-2 font-sans text-[14px] leading-relaxed font-medium text-[#746B5E] sm:text-[15px]">
                 Share your inquiry and let us know how we can assist.
               </p>
             </header>
 
+            {/* Contact Form */}
+
             <form onSubmit={submit} className="space-y-5">
-              {/* Name & Email */}
+              {/* ==========================================
+                  NAME AND EMAIL
+              ========================================== */}
+
               <div className="grid gap-5 sm:grid-cols-2">
+                {/* Full Name */}
+
                 <div>
                   <label htmlFor="contact-name" className={labelClass}>
-                    Full Name <span className="text-primary">*</span>
+                    Full Name <span className="text-[#A47B3D]">*</span>
                   </label>
 
                   <input
@@ -267,9 +403,11 @@ const mapLocation = contactLocation || "Los Angeles, California, USA";
                   />
                 </div>
 
+                {/* Email Address */}
+
                 <div>
                   <label htmlFor="contact-email" className={labelClass}>
-                    Email Address <span className="text-primary">*</span>
+                    Email Address <span className="text-[#A47B3D]">*</span>
                   </label>
 
                   <input
@@ -286,7 +424,10 @@ const mapLocation = contactLocation || "Los Angeles, California, USA";
                 </div>
               </div>
 
-              {/* Subject */}
+              {/* ==========================================
+                  SUBJECT
+              ========================================== */}
+
               <div>
                 <label htmlFor="contact-subject" className={labelClass}>
                   What Can We Help With?
@@ -305,18 +446,21 @@ const mapLocation = contactLocation || "Los Angeles, California, USA";
                   }
                   placeholder="Choose your subject"
                   className="w-full"
+                  triggerClassName="h-[52px]! rounded-2xl! px-4! font-medium! text-[#29251F]!"
                   options={subjects.map((subject) => ({
                     value: subject,
                     label: subject,
                   }))}
-                  triggerClassName="h-12! rounded-xl! font-medium! text-secondary!"
                 />
               </div>
 
-              {/* Message */}
+              {/* ==========================================
+                  MESSAGE
+              ========================================== */}
+
               <div>
                 <label htmlFor="contact-message" className={labelClass}>
-                  Your Message <span className="text-primary">*</span>
+                  Your Message <span className="text-[#A47B3D]">*</span>
                 </label>
 
                 <textarea
@@ -328,98 +472,51 @@ const mapLocation = contactLocation || "Los Angeles, California, USA";
                   value={form.message}
                   onChange={update}
                   placeholder="Tell us more about your inquiry..."
-                  className="min-h-[150px] w-full resize-y rounded-xl border border-border bg-white px-4 py-3.5 font-sans text-sm leading-relaxed text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
+                  className="min-h-[160px] w-full resize-y rounded-2xl border border-[#E6DCCB] bg-[#FAF7F0] px-4 py-4 font-sans text-base leading-relaxed font-medium text-[#29251F] transition-all duration-300 outline-none placeholder:text-[#958875] hover:border-[#D6BE94] focus:border-[#C6A36A] focus:bg-white focus:shadow-[0_0_0_4px_rgba(198,163,106,0.12)] sm:text-[15px]"
                 />
               </div>
 
-              {/* Submit */}
+              {/* ==========================================
+                  SUBMIT BUTTON
+              ========================================== */}
+
               <div>
-                <button type="submit" className="btn-primary group w-full">
+                <button
+                  type="submit"
+                  className="btn-primary group h-[52px] w-full gap-2.5 text-[15px]"
+                >
                   Prepare Message
                   <Send
-                    size={17}
+                    size={18}
                     strokeWidth={1.7}
                     className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </button>
 
+                {/* Success Message */}
+
                 {notice && (
                   <div
                     role="status"
-                    className={`mt-4 flex items-start gap-2 rounded-xl border p-3 text-xs leading-relaxed ${hasError ? "border-red-200 bg-red-50 text-red-700" : "border-primary/15 bg-accent-light text-primary-dark"}`}
+                    className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#E6D4B5] bg-[#F8F1E5] p-4 font-sans text-[13px] leading-relaxed font-medium text-[#76572B]"
                   >
-                    {hasError ? (
-                      <Info size={17} className="shrink-0" />
-                    ) : (
-                      <CheckCircle2 size={17} className="shrink-0" />
-                    )}
+                    <CheckCircle2
+                      size={18}
+                      strokeWidth={1.8}
+                      className="mt-0.5 shrink-0"
+                    />
 
                     {notice}
                   </div>
                 )}
 
-                <p className="mt-3 text-center font-sans text-xs text-muted">
+                <p className="mt-3 text-center font-sans text-xs leading-relaxed font-medium text-[#81735E]">
                   Opens your email application to complete your inquiry.
                 </p>
               </div>
             </form>
           </section>
         </div>
-
-        {/* Location Map */}
-        <section
-          aria-labelledby="location-heading"
-          className="mx-auto mt-8 max-w-7xl overflow-hidden rounded-3xl border border-border bg-white"
-        >
-          {/* Map Header */}
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border p-4 sm:p-6">
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-                <MapPin size={24} strokeWidth={1.7} />
-              </span>
-
-              <div>
-                <h2
-                  id="location-heading"
-                  className="font-heading text-lg font-semibold tracking-tight text-secondary sm:text-xl"
-                >
-                  {contactLocation ? "Our Location" : "Regional Map"}
-                </h2>
-
-                <p className="mt-1 text-xs text-muted sm:text-sm">
-                  {contactLocation ||
-                    "Los Angeles, California — illustrative location"}
-                </p>
-              </div>
-            </div>
-
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapLocation)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-primary/15 bg-accent-light px-4 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-accent sm:text-sm"
-            >
-              Open in Maps
-              <ArrowUpRight
-                size={16}
-                strokeWidth={1.7}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          </header>
-
-          {/* Google Map */}
-          <div className="relative h-[280px] w-full overflow-hidden bg-accent-light sm:h-[350px] lg:h-[400px]">
-            <iframe
-              title={`Location map for ${mapLocation}`}
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapLocation)}&t=&z=11&ie=UTF8&iwloc=&output=embed`}
-              className="block size-full border-0"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-        </section>
       </section>
     </main>
   );

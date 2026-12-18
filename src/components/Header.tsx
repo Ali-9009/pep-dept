@@ -41,30 +41,79 @@ function MobileSidebar({
     if (!open) return;
 
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement as HTMLElement | null;
+
     document.body.style.overflow = "hidden";
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
+    const sidebar = document.getElementById("mobile-navigation");
+
+    const closeButton =
+      sidebar?.querySelector<HTMLButtonElement>("[data-menu-close]");
+
+    closeButton?.focus({ preventScroll: true });
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !sidebar) return;
+
+      const focusable = sidebar.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex="0"]'
+      );
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
 
-    window.addEventListener("keydown", handleEscape);
+    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
-      window.removeEventListener("keydown", handleEscape);
+
+      window.removeEventListener("keydown", handleKeyDown);
+
+      previousFocus?.focus({ preventScroll: true });
     };
   }, [open, onClose]);
 
+  const accountActive =
+    pathname === "/account" || pathname.startsWith("/account/");
+
   return (
     <div
-      className={`fixed inset-0 z-[100] lg:hidden ${open ? "visible" : "invisible delay-300"}`}
       aria-hidden={!open}
+      className={`fixed inset-0 z-[100] transition-[visibility] duration-500 lg:hidden ${
+        open ? "visible pointer-events-auto" : "invisible pointer-events-none"
+      }`}
     >
-      {/* Overlay */}
+      {/* ==========================================
+          BACKDROP
+      ========================================== */}
+
       <div
+        aria-hidden="true"
         onClick={onClose}
-        className={`absolute inset-0 bg-dark/35 backdrop-blur-[3px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-[#211A10]/35 backdrop-blur-[5px] transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+          open ? "opacity-100" : "opacity-0"
+        }`}
       />
+
+      {/* ==========================================
+          SIDEBAR
+      ========================================== */}
 
       <aside
         id="mobile-navigation"
@@ -72,108 +121,251 @@ function MobileSidebar({
         aria-modal="true"
         role="dialog"
         inert={!open}
-        className={`absolute inset-y-0 right-0 flex w-[min(360px,90vw)] flex-col border-l border-border bg-white shadow-xl transition-transform duration-300 ease-in-out ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`absolute inset-y-0 right-0 flex h-dvh w-[min(385px,91vw)] flex-col overflow-hidden rounded-l-[28px] border-l border-[#E9DFCE] bg-linear-to-b from-[#FCFAF6] via-[#FFFEFB] to-white shadow-[-15px_0_60px_rgba(69,48,19,0.14)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
       >
-        {/* Sidebar Header */}
-        <div className="flex items-center justify-between border-b border-border px-5 py-4">
-          <Link href="/" onClick={onClose} aria-label="Pursuit Biolabs home">
-            <Image
-              src="/assets-p/pursuite.png"
-              alt="Pursuit Biolabs"
-              width={200}
-              height={64}
-              className="h-auto w-[130px] max-w-full object-contain"
-            />
-          </Link>
+        {/* ==========================================
+            SIDEBAR HEADER
+        ========================================== */}
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close menu"
-            className="flex size-10 items-center justify-center rounded-full border border-border text-text transition-colors duration-300 hover:border-primary hover:bg-accent hover:text-primary"
-          >
-            <X size={21} strokeWidth={1.7} />
-          </button>
-        </div>
+        <header className="relative isolate shrink-0 overflow-hidden px-5 pt-[max(20px,env(safe-area-inset-top))] pb-5 sm:px-6">
+          {/* Subtle Champagne Glow */}
 
-        {/* Navigation */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#EBD6B2_0%,transparent_75%)] opacity-45"
+          />
+
+          <div className="flex items-center justify-between gap-4">
+            {/* Logo */}
+
+            <Link
+              href="/"
+              onClick={onClose}
+              aria-label="Pep Dept. home"
+              className="inline-flex items-center"
+            >
+              <Image
+                src="/assets-d/pep-dept.png"
+                alt="Pep Dept."
+                width={200}
+                height={64}
+                className="h-auto w-[125px] max-w-full object-contain"
+              />
+            </Link>
+
+            {/* Close Button */}
+
+            <button
+              data-menu-close
+              type="button"
+              onClick={onClose}
+              aria-label="Close menu"
+              className="group flex size-11 shrink-0 items-center justify-center rounded-full border border-[#E5D8C1] bg-white/80 text-[#352B1D] shadow-[0_3px_10px_rgba(110,79,30,0.05)] backdrop-blur-md transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F7ECD7] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250]"
+            >
+              <X
+                size={21}
+                strokeWidth={1.7}
+                aria-hidden="true"
+                className="transition-transform duration-500 ease-out group-hover:rotate-90"
+              />
+            </button>
+          </div>
+        </header>
+
+        {/* Header Divider */}
+
+        <div className="mx-5 h-px shrink-0 bg-linear-to-r from-[#E9DFCE] via-[#DCC6A0] to-[#E9DFCE] sm:mx-6" />
+
+        {/* ==========================================
+            NAVIGATION
+        ========================================== */}
+
         <nav
           aria-label="Sidebar navigation"
-          className="flex-1 overflow-y-auto px-4 py-6"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden"
         >
-          <p className="mb-4 px-3 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
-            Explore Pursuit Biolabs
-          </p>
+          {/* Navigation Label */}
+
+          <div
+            className={`mb-4 flex items-center gap-3 px-3 transition-all duration-500 motion-reduce:transition-none ${
+              open
+                ? "translate-y-0 opacity-100 delay-100"
+                : "translate-y-2 opacity-0"
+            }`}
+          >
+            <span aria-hidden="true" className="h-px w-5 bg-[#B99762]" />
+
+            <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[#896531] uppercase">
+              Explore Pep Dept.
+            </p>
+          </div>
+
+          {/* Navigation Links */}
 
           <div className="space-y-1.5">
-            {navLinks.map((link) => {
+            {navLinks.map((link, index) => {
               const active =
                 pathname === link.href ||
                 (link.href !== "/" && pathname.startsWith(`${link.href}/`));
 
               return (
-                <Link
+                <div
                   key={link.href}
-                  href={link.href}
-                  onClick={onClose}
-                  aria-current={active ? "page" : undefined}
-                  className={`group flex items-center justify-between rounded-xl border px-4 py-3.5 font-sans text-[14px] font-medium transition-colors duration-300 ${active ? "border-primary/10 bg-accent text-primary" : "border-transparent text-text hover:bg-accent-light hover:text-primary"}`}
+                  className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                    open
+                      ? "translate-x-0 opacity-100"
+                      : "translate-x-5 opacity-0"
+                  }`}
+                  style={{
+                    transitionDelay: open ? `${120 + index * 45}ms` : "0ms",
+                  }}
                 >
-                  {link.name}
+                  <Link
+                    href={link.href}
+                    onClick={onClose}
+                    aria-current={active ? "page" : undefined}
+                    className={`group relative flex min-h-[54px] items-center justify-between gap-3 overflow-hidden rounded-[16px] border px-4 transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[#A48250] ${
+                      active
+                        ? "border-[#E5D1AC] bg-linear-to-r from-[#F8EEDA] to-[#F3E3C7] shadow-[0_3px_10px_rgba(137,100,42,0.055)]"
+                        : "border-transparent hover:border-[#EDE2CF] hover:bg-[#F8F4EC]"
+                    }`}
+                  >
+                    {/* Link Title */}
 
-                  <ChevronRight
-                    size={17}
-                    strokeWidth={1.7}
-                    className={`transition-transform duration-300 group-hover:translate-x-1 ${active ? "text-primary" : "text-muted"}`}
-                  />
-                </Link>
+                    <span
+                      className={`font-heading text-[17px] leading-tight font-semibold tracking-[-0.035em] transition-all duration-300 group-hover:translate-x-1 ${
+                        active
+                          ? "text-[#68491E]"
+                          : "text-[#29251F] group-hover:text-[#805D2D]"
+                      }`}
+                    >
+                      {link.name}
+                    </span>
+
+                    {/* Navigation Arrow */}
+
+                    <span
+                      className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                        active
+                          ? "border border-white/80 bg-white/70 text-[#896531]"
+                          : "text-[#AC997A] group-hover:bg-white group-hover:text-[#896531]"
+                      }`}
+                    >
+                      <ChevronRight
+                        size={17}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-0.5"
+                      />
+                    </span>
+                  </Link>
+                </div>
               );
             })}
           </div>
 
-          {/* Account */}
-          <div className="mt-7 border-t border-border pt-6">
-            <p className="mb-4 px-3 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
-              Your Account
-            </p>
+          {/* ==========================================
+              ACCOUNT
+          ========================================== */}
+
+          <div
+            className={`mt-6 border-t border-[#E9DFCE] pt-6 transition-all duration-500 ease-out motion-reduce:transition-none ${
+              open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+            }`}
+            style={{
+              transitionDelay: open ? `${150 + navLinks.length * 45}ms` : "0ms",
+            }}
+          >
+            <div className="mb-4 flex items-center gap-3 px-3">
+              <span aria-hidden="true" className="h-px w-5 bg-[#B99762]" />
+
+              <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[#896531] uppercase">
+                Your Account
+              </p>
+            </div>
 
             <Link
               href="/account"
               onClick={onClose}
-              className="group flex items-center gap-3 rounded-xl border border-transparent px-4 py-3.5 font-sans text-[14px] font-medium text-text transition-colors duration-300 hover:bg-accent-light hover:text-primary"
+              aria-current={accountActive ? "page" : undefined}
+              className={`group flex items-center gap-3.5 rounded-[19px] border p-3.5 transition-all duration-300 active:scale-[0.98] ${
+                accountActive
+                  ? "border-[#D9B77F] bg-[#F7ECD7]"
+                  : "border-[#E9DFCE] bg-[#FCF9F3] hover:border-[#D9B77F] hover:bg-[#F8F1E5]"
+              }`}
             >
-              <span className="flex size-9 items-center justify-center rounded-lg bg-accent text-primary">
-                <UserRound size={19} strokeWidth={1.7} />
+              {/* Account Icon */}
+
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-[15px] border border-[#E6D4B3] bg-linear-to-br from-[#FCF7EE] to-[#EFDCB9] text-[#805D2D] shadow-[0_3px_8px_rgba(137,100,42,0.05)] transition-all duration-300 group-hover:border-[#C6A36A]">
+                <UserRound
+                  size={23}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover:scale-110"
+                />
               </span>
-              My Account
+
+              {/* Account Details */}
+
+              <span className="min-w-0 flex-1">
+                <span className="block font-heading text-[16px] font-bold tracking-[-0.035em] text-[#29251F]">
+                  My Account
+                </span>
+
+                <span className="mt-1 block font-sans text-[12px] leading-relaxed font-medium text-[#746B5E]">
+                  Orders, documents & profile
+                </span>
+              </span>
+
               <ChevronRight
-                size={17}
+                size={18}
                 strokeWidth={1.7}
-                className="ml-auto text-muted transition-transform duration-300 group-hover:translate-x-1"
+                aria-hidden="true"
+                className="shrink-0 text-[#A48250] transition-transform duration-300 group-hover:translate-x-1"
               />
             </Link>
           </div>
         </nav>
 
-        {/* Research Disclaimer */}
-        <div className="border-t border-border bg-accent-light px-5 py-5">
-          <div className="flex items-start gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-              <FlaskConical size={19} strokeWidth={1.7} />
-            </div>
+        {/* ==========================================
+            RESEARCH DISCLAIMER
+        ========================================== */}
 
-            <div>
-              <p className="font-sans text-[12px] font-semibold text-primary">
-                Research Use Only
-              </p>
+        <footer
+          className={`shrink-0 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] transition-all duration-500 ease-out motion-reduce:transition-none sm:px-5 ${
+            open
+              ? "translate-y-0 opacity-100 delay-300"
+              : "translate-y-3 opacity-0"
+          }`}
+        >
+          <div className="relative isolate overflow-hidden rounded-[20px] border border-[#E8D9BE] bg-linear-to-br from-[#FCF7EE] via-[#F9F0E0] to-[#F2E2C6] p-4">
+            {/* Soft Light */}
 
-              <p className="mt-1.5 font-sans text-[11px] leading-relaxed text-muted">
-                For laboratory and in-vitro research use only. Not for human or
-                animal consumption.
-              </p>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#FFFFFF_0%,transparent_70%)] opacity-65"
+            />
+
+            <div className="flex items-start gap-3.5">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-white bg-white/75 text-[#896531] shadow-[0_3px_8px_rgba(137,100,42,0.06)]">
+                <FlaskConical size={21} strokeWidth={1.6} aria-hidden="true" />
+              </span>
+
+              <div className="min-w-0">
+                <h3 className="font-heading text-[14px] font-bold tracking-[-0.025em] text-[#352B1D]">
+                  Research Use Only
+                </h3>
+
+                <p className="mt-1.5 font-sans text-[12px] leading-[1.7] font-medium text-[#655743]">
+                  For laboratory and in-vitro research only. Not for human or
+                  animal consumption.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
+        </footer>
       </aside>
     </div>
   );
@@ -265,12 +457,12 @@ export default function Header() {
             <div className="grid h-[55px] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 lg:h-[68px] lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-8">
               <Link
                 href="/"
-                aria-label="Pursuit Biolabs home"
+                aria-label="Pep Dept"
                 className="flex min-w-0 items-center"
               >
                 <Image
                   src="/assets-d/pep-dept.png"
-                  alt="Pursuit Biolabs"
+                  alt="Pep Dept"
                   width={200}
                   height={64}
                   priority

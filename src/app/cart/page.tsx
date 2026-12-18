@@ -1,8 +1,9 @@
 import CartPageClient from "./CartPageClient";
 
 export const metadata = {
-  title: "Your Research Cart | Pursuit Biolabs",
-  description: "Review and update your research cart.",
+  title: "Shopping Cart",
+  description:
+    "Review your selected research peptides, update quantities, and manage your Pep Dept. shopping cart.",
 };
 
 export default function CartPage() {
