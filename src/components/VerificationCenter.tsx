@@ -75,7 +75,10 @@ export default function VerificationCenter() {
   ========================================== */
 
   const certificates = useMemo(() => {
-    const records = Object.values(coaRecords) as Certificate[];
+    const records: (Omit<Certificate, "pdfUrl"> & {
+      pdfUrl: string | null;
+      testDate?: string;
+    })[] = Object.values(coaRecords);
 
     const unique = new Map<string, Certificate>();
 
@@ -85,7 +88,11 @@ export default function VerificationCenter() {
       const key = `${normalizeLot(record.lot)}:${record.pdfUrl}`;
 
       if (!unique.has(key)) {
-        unique.set(key, record);
+        unique.set(key, {
+          ...record,
+          pdfUrl: record.pdfUrl,
+          completed: record.completed || record.testDate || record.date,
+        });
       }
     });
 

@@ -1795,7 +1795,7 @@ export default function AccountClient({
 
   const { user, orders, addresses } = data;
 
-  const active = nav.find((item) => item.slug === section) ?? nav[0]!;
+  const active = nav.find((item) => item.slug === section) ?? nav[0];
 
   return (
     <main className="relative isolate min-h-dvh bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white font-sans text-[#29251F]">

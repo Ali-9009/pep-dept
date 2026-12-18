@@ -167,9 +167,9 @@ function createStudioEnvironment() {
         -(wrappedDistance * wrappedDistance) / (2 * panel.width * panel.width)
       );
 
-      r += panel.color[0]! * intensity;
-      g += panel.color[1]! * intensity;
-      b += panel.color[2]! * intensity;
+      r += panel.color[0] * intensity;
+      g += panel.color[1] * intensity;
+      b += panel.color[2] * intensity;
     }
 
     /* Studio contrast strips */
@@ -200,13 +200,13 @@ function createStudioEnvironment() {
     for (let x = 0; x < width; x++) {
       const index = (y * width + x) * 4;
 
-      data[index] = horizontal[x * 3]! * verticalLight + horizontalSoftbox;
+      data[index] = horizontal[x * 3] * verticalLight + horizontalSoftbox;
 
       data[index + 1] =
-        horizontal[x * 3 + 1]! * verticalLight + horizontalSoftbox * 0.98;
+        horizontal[x * 3 + 1] * verticalLight + horizontalSoftbox * 0.98;
 
       data[index + 2] =
-        horizontal[x * 3 + 2]! * verticalLight + horizontalSoftbox * 0.95;
+        horizontal[x * 3 + 2] * verticalLight + horizontalSoftbox * 0.95;
 
       data[index + 3] = 1;
     }
@@ -369,9 +369,9 @@ function createWaterGeometry(
     for (let i = 0; i <= segments; i++) {
       const u = i / segments;
 
-      const point = points[i]!;
-      const normal = frames.normals[i]!;
-      const binormal = frames.binormals[i]!;
+      const point = points[i];
+      const normal = frames.normals[i];
+      const binormal = frames.binormals[i];
 
       const flow = time * SETTINGS.waterSpeed;
 
@@ -412,7 +412,7 @@ function createWaterGeometry(
       const twistSin = Math.sin(twist);
 
       for (let j = 0; j <= radialSegments; j++) {
-        const { angle, cos, sin } = angles[j]!;
+        const { angle, cos, sin } = angles[j];
 
         /* Organic Liquid Surface */
 
@@ -676,7 +676,7 @@ export default function CrystalWaterTest() {
         (loadedTexture) => {
           if (disposed) return;
 
-          const image = loadedTexture.image as HTMLImageElement;
+          const image = loadedTexture.image;
 
           const imageRatio = image.width / image.height;
 
@@ -876,9 +876,9 @@ export default function CrystalWaterTest() {
 
         const frameIndex = Math.min(segments, Math.floor(progress * segments));
 
-        const normal = water.frames.normals[frameIndex]!;
+        const normal = water.frames.normals[frameIndex];
 
-        const binormal = water.frames.binormals[frameIndex]!;
+        const binormal = water.frames.binormals[frameIndex];
 
         const angle = droplet.phase + Math.sin(time * 0.7 + index) * 0.18;
 
