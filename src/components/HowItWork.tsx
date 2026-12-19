@@ -16,32 +16,32 @@ gsap.registerPlugin(ScrollTrigger);
 const steps = [
   {
     number: "01",
-    title: "Place Your Order",
-    description: "Select your products and complete checkout.",
+    title: "Place Order",
+    description: "Quick, secure checkout.",
     icon: ShoppingBag,
   },
   {
     number: "02",
     title: "Order Confirmed",
-    description: "We review your order and prepare it for processing.",
+    description: "Payment verified.",
     icon: ClipboardCheck,
   },
   {
     number: "03",
     title: "Secure Packaging",
-    description: "Your products are carefully packed for transit.",
+    description: "Packed with care.",
     icon: PackageCheck,
   },
   {
     number: "04",
-    title: "On Its Way",
-    description: "Your package is handed over to the delivery carrier.",
+    title: "Same-Day Dispatch",
+    description: "Before 12 PM CT, Mon–Fri.",
     icon: Truck,
   },
   {
     number: "05",
     title: "Track & Receive",
-    description: "Follow your shipment from dispatch to delivery.",
+    description: "Track to your doorstep.",
     icon: MapPinCheck,
   },
 ];
@@ -167,7 +167,7 @@ export default function HowItWork() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative isolate w-full overflow-hidden bg-linear-to-b from-[#fcf9f3] via-[#f8f1e4] to-[#fffdf9] px-4 py-12 sm:px-6 lg:px-8 md:py-14"
+      className="relative isolate w-full overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-12 sm:px-6 lg:px-8 md:py-14"
     >
       <div className="relative mx-auto w-full max-w-7xl">
         {/* Section Header */}

@@ -146,7 +146,7 @@ export default function FAQ() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      className="relative w-full overflow-hidden bg-linear-to-b from-[#fcf9f3] via-[#f8f1e4] to-[#fffdf9] px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+      className="relative w-full overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-12 sm:px-6 md:py-14 lg:px-8"
     >
       <div className="mx-auto max-w-[900px]">
         {/* Section Heading */}
@@ -188,29 +188,6 @@ export default function FAQ() {
               />
             </div>
           ))}
-        </div>
-
-        {/* Contact Support */}
-
-        <div
-          data-aos="fade-up"
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center sm:mt-10"
-        >
-          <span className="font-sans text-[15px] font-medium text-[#746b5e] sm:text-base">
-            Still have questions?
-          </span>
-
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-1 font-heading text-[15px] font-bold tracking-[-0.025em] text-[#89642e] transition-colors duration-300 hover:text-[#563b14] sm:text-base"
-          >
-            Contact Our Team
-            <ArrowUpRight
-              size={18}
-              strokeWidth={1.9}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none"
-            />
-          </Link>
         </div>
       </div>
     </section>

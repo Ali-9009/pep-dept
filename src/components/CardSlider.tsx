@@ -218,7 +218,7 @@ export default function CardSlider({
     <section
       id="research-favorites"
       aria-labelledby="research-favorites-title"
-      className="relative isolate overflow-hidden  py-12 md:py-14"
+      className="relative isolate overflow-hidden  pb-12 md:pb-14"
     >
       {/* Section Header */}
 

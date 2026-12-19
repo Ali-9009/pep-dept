@@ -6,44 +6,38 @@ const features = [
   {
     number: "01",
     title: "≥99% Purity",
-    description:
-      "Verified purity through analytical testing and strict quality standards.",
+    description: "High-purity compounds with batch-specific COAs.",
     icon: "/icons/content.json",
   },
   {
     number: "02",
-    title: "5X Quality Testing",
-    description:
-      "Five rounds of testing for every batch to maintain consistent quality.",
+    title: "7X Quality Testing",
+    description: "Seven quality checks for every batch.",
     icon: "/icons/network.json",
   },
   {
     number: "03",
-    title: "24/7 Support",
-    description:
-      "Dedicated assistance with product inquiries and order-related questions.",
-    icon: "/icons/support.json",
-  },
-  {
-    number: "04",
-    title: "US Lab Verified",
-    description:
-      "Independent laboratory testing with transparent batch-specific COAs.",
+    title: "USA Lab Tested",
+    description: "Independently verified by US laboratories.",
     icon: "/icons/verified.json",
   },
   {
+    number: "04",
+    title: "Free 2-Day Shipping",
+    description: "Complimentary shipping on orders over $200.",
+    icon: "/icons/truck.json",
+  },
+  {
     number: "05",
-    title: "Secure Delivery",
-    description:
-      "Protective packaging with reliable delivery across the United States.",
-    icon: "/icons/world.json",
+    title: "Dedicated Support",
+    description: "Real people, based in Nashville, TN.",
+    icon: "/icons/support.json",
   },
   {
     number: "06",
-    title: "Same-Day Dispatch",
-    description:
-      "Prompt processing and dependable shipping for all eligible orders.",
-    icon: "/icons/truck.json",
+    title: "Secure Checkout",
+    description: "Encrypted payments and protected data.",
+    icon: "/icons/world.json",
   },
 ];
 
@@ -112,7 +106,7 @@ export default function WhyChooseUs() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="relative overflow-hidden bg-linear-to-b from-[#fcf9f3] via-[#f8f1e4] to-[#fffdf9] px-4 py-12 sm:px-6 lg:px-8 md:py-14"
+      className="relative overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-12 sm:px-6 md:py-14 lg:px-8"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"

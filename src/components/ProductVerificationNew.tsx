@@ -322,49 +322,94 @@ export default function ProductVerificationNew({
           </button>
         </div>
 
-        <ol className="rounded-[22px] border border-[#e4d7c3] bg-white/80 p-4 shadow-[0_4px_16px_rgba(99,71,30,0.04)] sm:p-6 lg:col-start-1 lg:row-start-2">
+        {/* ==========================================
+    VERIFICATION STEPS
+========================================== */}
+
+        <ol className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-2">
           {steps.map(([title, description], i) => (
             <li
               key={title}
-              className="relative flex gap-3.5 pb-5 last:pb-0 sm:gap-5"
+              data-aos="fade-up"
+              data-aos-delay={i * 80}
+              className="group/step relative isolate flex min-w-0 items-center gap-4 overflow-hidden rounded-[20px] border border-[#EDE5D8] bg-linear-to-r from-[#FCF8F0] via-[#FFFDF9] to-white px-4 py-5 shadow-[0_3px_12px_rgba(112,80,30,0.025)] transition-all duration-500 ease-out hover:border-[#DCC297] hover:shadow-[0_8px_24px_rgba(137,100,42,0.08)] sm:gap-6 sm:rounded-[24px] sm:px-6 sm:py-6"
             >
-              {i < steps.length - 1 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-9 bottom-0 left-[17.5px] w-px bg-[#dcc6a2]"
-                />
-              )}
+              {/* Sliding Hover Background */}
+
               <span
                 aria-hidden="true"
-                className="grid size-9 shrink-0 place-items-center rounded-full border border-[#e2cb9f] bg-linear-to-br from-[#fffaf0] to-[#f0dfbe] font-heading text-sm font-bold text-[#765221]"
+                className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 bg-linear-to-r from-[#F8EBD3] via-[#FCF5E8] to-[#FFFDF9] transition-transform duration-700 ease-out group-hover/step:scale-x-100 motion-reduce:transition-none"
+              />
+
+              {/* Gold Accent */}
+
+              <span
+                aria-hidden="true"
+                className="absolute top-1/2 left-0 h-0 w-[3px] -translate-y-1/2 rounded-r-full bg-linear-to-b from-[#EAD1A7] to-[#B58A4D] transition-all duration-500 group-hover/step:h-[55%]"
+              />
+
+              {/* Step Number */}
+
+              <div
+                aria-hidden="true"
+                className="relative flex w-12 shrink-0 flex-col items-center justify-center sm:w-16"
               >
-                0{i + 1}
-              </span>
-              <div>
-                <h3 className="font-heading text-base font-bold tracking-tight text-[#30291f] sm:text-lg">
+                <span className="font-sans text-[10px] leading-none font-bold tracking-[0.18em] text-[#967344] uppercase">
+                  Step
+                </span>
+
+                <span className="mt-1.5 bg-linear-to-b from-[#B18A50] to-[#805B29] bg-clip-text font-heading text-[34px] leading-none font-extrabold tracking-[-0.065em] text-transparent tabular-nums transition-transform duration-500 ease-out motion-safe:group-hover/step:-translate-y-0.5 sm:text-[44px]">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              {/* Vertical Divider */}
+
+              <div
+                aria-hidden="true"
+                className="relative flex h-14 w-px shrink-0 items-center justify-center bg-linear-to-b from-transparent via-[#DCC39A] to-transparent sm:h-16"
+              >
+                <span className="absolute size-1.5 rotate-45 rounded-[1px] bg-[#D4B47E] transition-all duration-500 group-hover/step:rotate-[135deg] group-hover/step:bg-[#A77A3C]" />
+              </div>
+
+              {/* Step Content */}
+
+              <div className="min-w-0 flex-1 transition-transform duration-500 ease-out motion-safe:group-hover/step:translate-x-1">
+                <h3 className="font-heading text-[17px] leading-tight font-extrabold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 group-hover/step:text-[#896531] sm:text-[20px]">
                   {title}
                 </h3>
-                <p className="mt-0.5 font-sans text-[15px] leading-relaxed text-[#655c50] sm:text-base">
+
+                <p className="mt-1.5 font-sans text-[14px] leading-[1.65] font-medium text-[#746B5E] sm:text-[15px]">
                   {description}
                 </p>
               </div>
+
+              {/* Decorative Corner Rings */}
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -bottom-12 -z-10 size-28 rounded-full border border-[#DAB980]/15 transition-transform duration-700 ease-out group-hover/step:scale-125"
+              />
+
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-8 -bottom-8 -z-10 size-20 rounded-full border border-[#DAB980]/20 transition-transform duration-700 ease-out group-hover/step:scale-125"
+              />
             </li>
           ))}
         </ol>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:col-start-1 lg:row-start-3 lg:justify-start">
+        {/* ==========================================
+    VERIFICATION ACTIONS
+========================================== */}
+
+        <div
+          data-aos="fade-up"
+          className="flex w-full items-center justify-center lg:col-start-1 lg:row-start-3 lg:justify-start"
+        >
           <Link href="/coa" className="btn-primary">
-            Open the COA library <ArrowUpRight size={19} aria-hidden="true" />
+            Explore COA Library
           </Link>
-          <p className="font-sans text-sm text-[#655c50] sm:text-base">
-            Have a lot number?{" "}
-            <Link
-              href="/verify"
-              className="font-bold text-[#765221] underline-offset-4 hover:underline"
-            >
-              Look it up
-            </Link>
-          </p>
         </div>
       </div>
     </section>

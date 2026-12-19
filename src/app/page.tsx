@@ -15,23 +15,18 @@ import VerificationCenter from "@/components/VerificationCenter";
 const heroFeatures = [
   {
     title: "≥99% Purity",
-    description: "Verified quality",
+    description: "Batch-specific testing",
     icon: "/icons/content.json",
   },
   {
-    title: "US Lab Tested",
-    description: "Independent COAs",
+    title: "USA Lab Tested",
+    description: "Independent verification",
     icon: "/icons/verified.json",
   },
   {
-    title: "Fast Shipping",
-    description: "Nationwide delivery",
-    icon: "/icons/truck.json",
-  },
-  {
-    title: "24/7 Support",
-    description: "Dedicated assistance",
-    icon: "/icons/support.json",
+    title: "Nashville, TN",
+    description: "Proudly USA-based",
+    icon: "/icons/world.json",
   },
 ];
 
